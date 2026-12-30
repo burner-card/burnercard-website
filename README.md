@@ -2,7 +2,7 @@
 
 The static marketing site for Burner Card, served by GitHub Pages from `main` (root). `CNAME` sets the custom domain to burnercard.in.
 
-The site is built from the hypercard.in pages, which belong to Hyperface: every "Hypercard" is renamed Burner Card, and the logo is a placeholder Burner Card wordmark. Waitlist sign-ups from both pages go through `assets/waitlist.js` to the Burner waitlist Apps Script (`apps-script/Code.gs`; its URL is `ENDPOINT` in `assets/waitlist.js`). That script writes a "Burner" tab in the existing waitlist sheet. Rows saved before the switch are in the Hypercard tab, with the same `page` tags.
+The site is built from the hypercard.in pages, which belong to Hyperface: every "Hypercard" is renamed Burner Card, and the logo is a placeholder Burner Card wordmark. Waitlist sign-ups from both pages go through `assets/waitlist.js` to the existing waitlist web app (`ENDPOINT`). `apps-script/BurnerWaitlist.gs` has been added to that project: it handles burnercard.in sign-ups (schema `bc-waitlist-2`), writes them to a "Burner" tab in the same sheet, and replies with the result. Everything else goes to the original Hypercard code. Rows saved before the switch are in the Hypercard tab, with the same `page` tags. `BurnerWaitlist.gs` is generated from `apps-script/Code.gs` (`node tools/build-hook.mjs`).
 
 ## DNS (burnercard.in)
 

@@ -28,7 +28,7 @@ http.createServer((req, res) => {
   }
   if (!f.startsWith(root) || !existsSync(f)) { res.writeHead(404); return res.end('not found'); }
   let body = readFileSync(f);
-  if (p === '/assets/waitlist.js') body = body.toString().replace("var ENDPOINT = '';", `var ENDPOINT = 'http://localhost:${API}/exec';`);
+  if (p === '/assets/waitlist.js') body = body.toString().replace(/var ENDPOINT = '[^']*';/, `var ENDPOINT = 'http://localhost:${API}/exec';`);
   res.writeHead(200, { 'Content-Type': types[extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
   res.end(body);
 }).listen(SITE, () => console.log(`site     http://localhost:${SITE}/`));

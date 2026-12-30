@@ -6,9 +6,10 @@
 (function () {
   'use strict';
 
-  /* The Burner waitlist web app (apps-script/Code.gs), deployed by the sheet owner.
+  /* The existing waitlist web app (already public), with apps-script/BurnerWaitlist.gs added to it.
+     It handles requests with schema "bc-waitlist-2" and replies {ok:true,...} once the row is saved.
      Empty = sign-ups are off and the form says so. */
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzRd7yCEK_nnq7UfNyHJfPdPGVLdu8LNbHpELpIhvZqun_BPtw_s6IwqJy1wCWu1qeeIw/exec';
   var SCHEMA = 'bc-waitlist-2';
   var TIMEOUT_MS = 15000;
   var ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',

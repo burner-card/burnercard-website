@@ -66,17 +66,13 @@
     }, reduce ? 0 : 250);
   });
 
-  /* ---- waitlist: same Google Sheet as the home page, tagged with the A/B version ---- */
-  var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzRd7yCEK_nnq7UfNyHJfPdPGVLdu8LNbHpELpIhvZqun_BPtw_s6IwqJy1wCWu1qeeIw/exec';
-  var COUNTRIES = [["AF", "Afghanistan"], ["AL", "Albania"], ["DZ", "Algeria"], ["AS", "American Samoa"], ["AD", "Andorra"], ["AO", "Angola"], ["AI", "Anguilla"], ["AQ", "Antarctica"], ["AG", "Antigua & Barbuda"], ["AR", "Argentina"], ["AM", "Armenia"], ["AW", "Aruba"], ["AC", "Ascension Island"], ["AU", "Australia"], ["AT", "Austria"], ["AZ", "Azerbaijan"], ["BS", "Bahamas"], ["BH", "Bahrain"], ["BD", "Bangladesh"], ["BB", "Barbados"], ["BY", "Belarus"], ["BE", "Belgium"], ["BZ", "Belize"], ["BJ", "Benin"], ["BM", "Bermuda"], ["BT", "Bhutan"], ["BO", "Bolivia"], ["BA", "Bosnia & Herzegovina"], ["BW", "Botswana"], ["BV", "Bouvet Island"], ["BR", "Brazil"], ["IO", "British Indian Ocean Territory"], ["VG", "British Virgin Islands"], ["BN", "Brunei"], ["BG", "Bulgaria"], ["BF", "Burkina Faso"], ["BI", "Burundi"], ["KH", "Cambodia"], ["CM", "Cameroon"], ["CA", "Canada"], ["IC", "Canary Islands"], ["CV", "Cape Verde"], ["BQ", "Caribbean Netherlands"], ["KY", "Cayman Islands"], ["CF", "Central African Republic"], ["EA", "Ceuta & Melilla"], ["TD", "Chad"], ["CL", "Chile"], ["CN", "China"], ["CX", "Christmas Island"], ["CP", "Clipperton Island"], ["CC", "Cocos (Keeling) Islands"], ["CO", "Colombia"], ["KM", "Comoros"], ["CG", "Congo - Brazzaville"], ["CD", "Congo - Kinshasa"], ["CK", "Cook Islands"], ["CR", "Costa Rica"], ["HR", "Croatia"], ["CU", "Cuba"], ["CW", "Cura\u00e7ao"], ["CY", "Cyprus"], ["CZ", "Czechia"], ["CI", "C\u00f4te d\u2019Ivoire"], ["DK", "Denmark"], ["DG", "Diego Garcia"], ["DJ", "Djibouti"], ["DM", "Dominica"], ["DO", "Dominican Republic"], ["EC", "Ecuador"], ["EG", "Egypt"], ["SV", "El Salvador"], ["GQ", "Equatorial Guinea"], ["ER", "Eritrea"], ["EE", "Estonia"], ["SZ", "Eswatini"], ["ET", "Ethiopia"], ["FK", "Falkland Islands"], ["FO", "Faroe Islands"], ["FJ", "Fiji"], ["FI", "Finland"], ["FR", "France"], ["GF", "French Guiana"], ["PF", "French Polynesia"], ["TF", "French Southern Territories"], ["GA", "Gabon"], ["GM", "Gambia"], ["GE", "Georgia"], ["DE", "Germany"], ["GH", "Ghana"], ["GI", "Gibraltar"], ["GR", "Greece"], ["GL", "Greenland"], ["GD", "Grenada"], ["GP", "Guadeloupe"], ["GU", "Guam"], ["GT", "Guatemala"], ["GG", "Guernsey"], ["GN", "Guinea"], ["GW", "Guinea-Bissau"], ["GY", "Guyana"], ["HT", "Haiti"], ["HM", "Heard & McDonald Islands"], ["HN", "Honduras"], ["HK", "Hong Kong SAR China"], ["HU", "Hungary"], ["IS", "Iceland"], ["IN", "India"], ["ID", "Indonesia"], ["IR", "Iran"], ["IQ", "Iraq"], ["IE", "Ireland"], ["IM", "Isle of Man"], ["IL", "Israel"], ["IT", "Italy"], ["JM", "Jamaica"], ["JP", "Japan"], ["JE", "Jersey"], ["JO", "Jordan"], ["KZ", "Kazakhstan"], ["KE", "Kenya"], ["KI", "Kiribati"], ["KW", "Kuwait"], ["KG", "Kyrgyzstan"], ["LA", "Laos"], ["LV", "Latvia"], ["LB", "Lebanon"], ["LS", "Lesotho"], ["LR", "Liberia"], ["LY", "Libya"], ["LI", "Liechtenstein"], ["LT", "Lithuania"], ["LU", "Luxembourg"], ["MO", "Macao SAR China"], ["MG", "Madagascar"], ["MW", "Malawi"], ["MY", "Malaysia"], ["MV", "Maldives"], ["ML", "Mali"], ["MT", "Malta"], ["MH", "Marshall Islands"], ["MQ", "Martinique"], ["MR", "Mauritania"], ["MU", "Mauritius"], ["YT", "Mayotte"], ["MX", "Mexico"], ["FM", "Micronesia"], ["MD", "Moldova"], ["MC", "Monaco"], ["MN", "Mongolia"], ["ME", "Montenegro"], ["MS", "Montserrat"], ["MA", "Morocco"], ["MZ", "Mozambique"], ["MM", "Myanmar (Burma)"], ["NA", "Namibia"], ["NR", "Nauru"], ["NP", "Nepal"], ["NL", "Netherlands"], ["NC", "New Caledonia"], ["NZ", "New Zealand"], ["NI", "Nicaragua"], ["NE", "Niger"], ["NG", "Nigeria"], ["NU", "Niue"], ["NF", "Norfolk Island"], ["KP", "North Korea"], ["MK", "North Macedonia"], ["MP", "Northern Mariana Islands"], ["NO", "Norway"], ["OM", "Oman"], ["PK", "Pakistan"], ["PW", "Palau"], ["PS", "Palestinian Territories"], ["PA", "Panama"], ["PG", "Papua New Guinea"], ["PY", "Paraguay"], ["PE", "Peru"], ["PH", "Philippines"], ["PN", "Pitcairn Islands"], ["PL", "Poland"], ["PT", "Portugal"], ["PR", "Puerto Rico"], ["QA", "Qatar"], ["RO", "Romania"], ["RU", "Russia"], ["RW", "Rwanda"], ["RE", "R\u00e9union"], ["WS", "Samoa"], ["SM", "San Marino"], ["CQ", "Sark"], ["SA", "Saudi Arabia"], ["SN", "Senegal"], ["RS", "Serbia"], ["SC", "Seychelles"], ["SL", "Sierra Leone"], ["SG", "Singapore"], ["SX", "Sint Maarten"], ["SK", "Slovakia"], ["SI", "Slovenia"], ["SB", "Solomon Islands"], ["SO", "Somalia"], ["ZA", "South Africa"], ["GS", "South Georgia & South Sandwich Islands"], ["KR", "South Korea"], ["SS", "South Sudan"], ["ES", "Spain"], ["LK", "Sri Lanka"], ["BL", "St. Barth\u00e9lemy"], ["SH", "St. Helena"], ["KN", "St. Kitts & Nevis"], ["LC", "St. Lucia"], ["MF", "St. Martin"], ["PM", "St. Pierre & Miquelon"], ["VC", "St. Vincent & Grenadines"], ["SD", "Sudan"], ["SR", "Suriname"], ["SJ", "Svalbard & Jan Mayen"], ["SE", "Sweden"], ["CH", "Switzerland"], ["SY", "Syria"], ["ST", "S\u00e3o Tom\u00e9 & Pr\u00edncipe"], ["TW", "Taiwan"], ["TJ", "Tajikistan"], ["TZ", "Tanzania"], ["TH", "Thailand"], ["TL", "Timor-Leste"], ["TG", "Togo"], ["TK", "Tokelau"], ["TO", "Tonga"], ["TT", "Trinidad & Tobago"], ["TA", "Tristan da Cunha"], ["TN", "Tunisia"], ["TM", "Turkmenistan"], ["TC", "Turks & Caicos Islands"], ["TV", "Tuvalu"], ["TR", "T\u00fcrkiye"], ["UM", "U.S. Outlying Islands"], ["VI", "U.S. Virgin Islands"], ["UG", "Uganda"], ["UA", "Ukraine"], ["AE", "United Arab Emirates"], ["GB", "United Kingdom"], ["US", "United States"], ["UY", "Uruguay"], ["UZ", "Uzbekistan"], ["VU", "Vanuatu"], ["VA", "Vatican City"], ["VE", "Venezuela"], ["VN", "Vietnam"], ["WF", "Wallis & Futuna"], ["EH", "Western Sahara"], ["YE", "Yemen"], ["ZM", "Zambia"], ["ZW", "Zimbabwe"], ["AX", "\u00c5land Islands"]];
+  /* ---- waitlist: shared with the home page (/assets/waitlist.js), tagged with the A/B version ---- */
+  var W = window.BCWaitlist;
   var form = document.querySelector('[data-form]');
-  if (form) {
+  if (form && W) {
     var sel = form.querySelector('[data-country]');
-    var opt = function (v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
-    sel.appendChild(opt('IN', 'India'));
-    var sep = document.createElement('option'); sep.disabled = true; sep.textContent = '──────────'; sel.appendChild(sep);
-    COUNTRIES.forEach(function (c) { if (c[0] !== 'IN') sel.appendChild(opt(c[0], c[1])); });
-    sel.value = 'IN';
+    W.fillCountries(sel);   // country is an active choice: no default (BUR-139)
+    form.addEventListener('focusin', W.markOpen);
     var other = form.querySelector('[data-other]');
     form.querySelector('[data-other-toggle]').addEventListener('change', function (e) { other.hidden = !e.target.checked; if (e.target.checked) other.focus(); });
     var status = form.querySelector('[data-form-status]');
@@ -102,7 +98,6 @@
         return;
       }
       status.classList.remove('err');
-      if (form.querySelector('[name=company]').value) return;
       var ab = window.BC_AB || { tag: '' };
       var entry = {
         name: name, email: email,
@@ -112,7 +107,9 @@
         page: (location.hostname || 'preview') + '/v2-chat-option' + (ab.tag || (ab.variant === 'direct' ? ' · direct link' : ''))
       };
       btn.disabled = true; btn.textContent = 'Joining…';
-      fetch(WAITLIST_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(entry) })
+      // success is shown only after the server confirms the row is saved (BUR-139)
+      W.submit({ name: name, email: email, country_code: entry.countryCode, country: entry.country, agents: entry.agents,
+        age_18: true, hp: form.querySelector('[name=company]').value, page: entry.page })
         .then(function () {
           if (window.bcTrack) window.bcTrack('ab_signup');
           btn.textContent = 'You’re on the list ✓';
@@ -121,9 +118,12 @@
             : 'We launch in India first. We’ll email ' + email + ' when Burner reaches ' + entry.country + '.';
           [].forEach.call(form.elements, function (el) { if (el !== btn) el.disabled = true; });
         })
-        .catch(function () {
+        .catch(function (e) {
           btn.disabled = false; btn.innerHTML = 'Join the waitlist <span aria-hidden="true">↑</span>';
-          status.textContent = 'We couldn’t add you just now. Check your connection and try again.'; status.classList.add('err');
+          status.textContent = e && e.message === 'nostore' ? 'Sign-ups aren’t switched on yet. Check back soon.'
+            : e && e.message === 'invalid' ? 'Something in the form doesn’t look right. Check the fields and try again.'
+            : 'We couldn’t add you just now. Check your connection and try again.';
+          status.classList.add('err');
         });
     });
   }

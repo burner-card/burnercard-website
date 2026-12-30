@@ -2,7 +2,7 @@
 
 The static marketing site for Burner Card, served by GitHub Pages from `main` (root). `CNAME` sets the custom domain to burnercard.in.
 
-The site is built from the hypercard.in pages, which belong to Hyperface: every "Hypercard" is renamed Burner Card, and the logo is a placeholder Burner Card wordmark. Waitlist sign-ups go to the existing Hypercard Google Sheet (Apps Script endpoint in `WAITLIST_ENDPOINT` in `index.html`); each row is tagged with page `burnercard.in`.
+The site is built from the hypercard.in pages, which belong to Hyperface: every "Hypercard" is renamed Burner Card, and the logo is a placeholder Burner Card wordmark. Waitlist sign-ups from both pages go through `assets/waitlist.js` to the Burner waitlist Apps Script (`apps-script/Code.gs`; its URL is `ENDPOINT` in `assets/waitlist.js`). That script writes a "Burner" tab in the existing waitlist sheet. Rows saved before the switch are in the Hypercard tab, with the same `page` tags.
 
 ## DNS (burnercard.in)
 
@@ -16,5 +16,13 @@ The site is built from the hypercard.in pages, which belong to Hyperface: every 
 `ab.js` is loaded first on both pages. New visitors to `/` are split 50/50 and remembered in localStorage; B visitors are sent to `/v2-chat-option/`. Crawlers are never redirected. `?v=a` / `?v=b` force a version.
 
 - **Dates:** started 30 Dec 2026; ends 13 Jan 2027, 21:00 IST (`AB_END` in `ab.js`). After it, everyone sees A.
-- **Sign-ups:** both forms post to the same sheet. The `page` column ends in `· AB test A` or `· AB test B` (`· direct link` = opened v2 by link, outside the test).
+- **Sign-ups:** both forms use `assets/waitlist.js` and post to the same sheet. Each sign-up records name, email, country (chosen, with no default), agents, 18+ ticked, the variant (`A`/`B`/`direct`), UTMs and ad IDs, `fbclid`/`fbc`/`fbp`, an event id and how long the form was open. "You're on the list" shows only after the script confirms the row is saved, and the script checks the honeypot. Add `?test=1` to flag a QA sign-up. The `page` column ends in `· AB test A` or `· AB test B` (`· direct link` = opened v2 by link, outside the test).
 - **Visits:** not counted yet (Ram, 30 Dec 2026: go live without a counter). To add one, set `ANALYTICS` in `ab.js` (`plausible` or `ga4`). It sends `ab_view` and `ab_signup` events with a `variant` property. Until it's set, nothing is sent.
+
+## Local QA
+
+```
+node tools/dev-server.mjs                     # site :8787; Code.gs on an in-memory sheet at :8788
+node --test tools/test-apps-script.mjs        # Apps Script unit tests
+PUPPETEER_DIR=/path/with/puppeteer-core node tools/e2e.mjs --shots shots/
+```

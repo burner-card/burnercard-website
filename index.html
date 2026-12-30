@@ -2138,6 +2138,13 @@ main{background:#fff;position:relative}
 .done .tk{width:56px;height:56px;border-radius:50%;background:var(--mint);display:grid;place-items:center}
 .done .tk::after{content:"";width:20px;height:10px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-45deg) translate(2px,-2px)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.agebox{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.field .agebox input{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;padding:0;margin:0;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--paper);display:grid;place-items:center;flex:none;cursor:pointer}
+.field .agebox input:checked{background:var(--navy);box-shadow:none}
+.field .agebox input:checked::after{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.field .agebox input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.field.bad .agebox input{box-shadow:inset 0 0 0 2px var(--stop)}
+.field select:invalid{color:var(--ink-3)}
 /* stable modal: above nav, fixed to the visible viewport, scroll locked */
 .modal{z-index:200;overscroll-behavior:contain;height:100vh;height:100dvh}
 html.modal-open{overflow:hidden}
@@ -2589,8 +2596,9 @@ addEventListener('DOMContentLoaded',()=>{const nav=document.getElementById('nav'
       <div class="field" id="f-name"><label for="name">Name</label><input id="name" type="text" autocomplete="name"><span class="err" hidden></span></div>
       <div class="field" id="f-email"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email"><span class="err" hidden></span></div>
     </div>
-    <div class="field" id="f-country"><label for="country">Country</label><select id="country" autocomplete="country"></select><span class="err" hidden></span></div>
+    <div class="field" id="f-country"><label for="country">Country</label><select id="country" autocomplete="country" required></select><span class="err" hidden></span></div>
     <div class="field" id="f-agents"><span class="legend" id="agents-l">Which AI agents do you use?</span><div class="chips" role="group" aria-labelledby="agents-l" id="agents"></div><div id="other-wrap" hidden><input id="other" type="text" placeholder="Which agent?" aria-label="Other agent name"></div><span class="err" hidden></span></div>
+    <div class="field" id="f-age"><label class="agebox"><input id="age" type="checkbox"><span>I’m 18 or older</span></label><span class="err" hidden></span></div>
     <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" type="text" tabindex="-1" autocomplete="off"></div>
     <p class="formmsg" id="formmsg" hidden></p>
     <button class="btn" type="submit" id="submit">Join the waitlist</button>
@@ -2599,10 +2607,10 @@ addEventListener('DOMContentLoaded',()=>{const nav=document.getElementById('nav'
 
 
 
+<script src="/assets/waitlist.js"></script>
 <script>
-/* Where sign-ups go. Paste your form endpoint here, e.g. "https://formspree.io/f/abcdwxyz". */
-console.info("Burner Card build v1");
-const WAITLIST_ENDPOINT = "https://script.google.com/macros/s/AKfycbzRd7yCEK_nnq7UfNyHJfPdPGVLdu8LNbHpELpIhvZqun_BPtw_s6IwqJy1wCWu1qeeIw/exec";
+/* Sign-ups: /assets/waitlist.js, shared with /v2-chat-option/ (BUR-152). */
+console.info("Burner Card build v2");
 document.documentElement.classList.add('js');
 
 (function(){
@@ -2699,15 +2707,10 @@ document.documentElement.classList.add('js');
   else { addEventListener('scroll',onScroll,{passive:true}); onScroll(); }
 
   /* waitlist */
-  const COUNTRIES = [["AF", "Afghanistan"], ["AL", "Albania"], ["DZ", "Algeria"], ["AS", "American Samoa"], ["AD", "Andorra"], ["AO", "Angola"], ["AI", "Anguilla"], ["AQ", "Antarctica"], ["AG", "Antigua & Barbuda"], ["AR", "Argentina"], ["AM", "Armenia"], ["AW", "Aruba"], ["AC", "Ascension Island"], ["AU", "Australia"], ["AT", "Austria"], ["AZ", "Azerbaijan"], ["BS", "Bahamas"], ["BH", "Bahrain"], ["BD", "Bangladesh"], ["BB", "Barbados"], ["BY", "Belarus"], ["BE", "Belgium"], ["BZ", "Belize"], ["BJ", "Benin"], ["BM", "Bermuda"], ["BT", "Bhutan"], ["BO", "Bolivia"], ["BA", "Bosnia & Herzegovina"], ["BW", "Botswana"], ["BV", "Bouvet Island"], ["BR", "Brazil"], ["IO", "British Indian Ocean Territory"], ["VG", "British Virgin Islands"], ["BN", "Brunei"], ["BG", "Bulgaria"], ["BF", "Burkina Faso"], ["BI", "Burundi"], ["KH", "Cambodia"], ["CM", "Cameroon"], ["CA", "Canada"], ["IC", "Canary Islands"], ["CV", "Cape Verde"], ["BQ", "Caribbean Netherlands"], ["KY", "Cayman Islands"], ["CF", "Central African Republic"], ["EA", "Ceuta & Melilla"], ["TD", "Chad"], ["CL", "Chile"], ["CN", "China"], ["CX", "Christmas Island"], ["CP", "Clipperton Island"], ["CC", "Cocos (Keeling) Islands"], ["CO", "Colombia"], ["KM", "Comoros"], ["CG", "Congo - Brazzaville"], ["CD", "Congo - Kinshasa"], ["CK", "Cook Islands"], ["CR", "Costa Rica"], ["HR", "Croatia"], ["CU", "Cuba"], ["CW", "Cura\u00e7ao"], ["CY", "Cyprus"], ["CZ", "Czechia"], ["CI", "C\u00f4te d\u2019Ivoire"], ["DK", "Denmark"], ["DG", "Diego Garcia"], ["DJ", "Djibouti"], ["DM", "Dominica"], ["DO", "Dominican Republic"], ["EC", "Ecuador"], ["EG", "Egypt"], ["SV", "El Salvador"], ["GQ", "Equatorial Guinea"], ["ER", "Eritrea"], ["EE", "Estonia"], ["SZ", "Eswatini"], ["ET", "Ethiopia"], ["FK", "Falkland Islands"], ["FO", "Faroe Islands"], ["FJ", "Fiji"], ["FI", "Finland"], ["FR", "France"], ["GF", "French Guiana"], ["PF", "French Polynesia"], ["TF", "French Southern Territories"], ["GA", "Gabon"], ["GM", "Gambia"], ["GE", "Georgia"], ["DE", "Germany"], ["GH", "Ghana"], ["GI", "Gibraltar"], ["GR", "Greece"], ["GL", "Greenland"], ["GD", "Grenada"], ["GP", "Guadeloupe"], ["GU", "Guam"], ["GT", "Guatemala"], ["GG", "Guernsey"], ["GN", "Guinea"], ["GW", "Guinea-Bissau"], ["GY", "Guyana"], ["HT", "Haiti"], ["HM", "Heard & McDonald Islands"], ["HN", "Honduras"], ["HK", "Hong Kong SAR China"], ["HU", "Hungary"], ["IS", "Iceland"], ["IN", "India"], ["ID", "Indonesia"], ["IR", "Iran"], ["IQ", "Iraq"], ["IE", "Ireland"], ["IM", "Isle of Man"], ["IL", "Israel"], ["IT", "Italy"], ["JM", "Jamaica"], ["JP", "Japan"], ["JE", "Jersey"], ["JO", "Jordan"], ["KZ", "Kazakhstan"], ["KE", "Kenya"], ["KI", "Kiribati"], ["KW", "Kuwait"], ["KG", "Kyrgyzstan"], ["LA", "Laos"], ["LV", "Latvia"], ["LB", "Lebanon"], ["LS", "Lesotho"], ["LR", "Liberia"], ["LY", "Libya"], ["LI", "Liechtenstein"], ["LT", "Lithuania"], ["LU", "Luxembourg"], ["MO", "Macao SAR China"], ["MG", "Madagascar"], ["MW", "Malawi"], ["MY", "Malaysia"], ["MV", "Maldives"], ["ML", "Mali"], ["MT", "Malta"], ["MH", "Marshall Islands"], ["MQ", "Martinique"], ["MR", "Mauritania"], ["MU", "Mauritius"], ["YT", "Mayotte"], ["MX", "Mexico"], ["FM", "Micronesia"], ["MD", "Moldova"], ["MC", "Monaco"], ["MN", "Mongolia"], ["ME", "Montenegro"], ["MS", "Montserrat"], ["MA", "Morocco"], ["MZ", "Mozambique"], ["MM", "Myanmar (Burma)"], ["NA", "Namibia"], ["NR", "Nauru"], ["NP", "Nepal"], ["NL", "Netherlands"], ["NC", "New Caledonia"], ["NZ", "New Zealand"], ["NI", "Nicaragua"], ["NE", "Niger"], ["NG", "Nigeria"], ["NU", "Niue"], ["NF", "Norfolk Island"], ["KP", "North Korea"], ["MK", "North Macedonia"], ["MP", "Northern Mariana Islands"], ["NO", "Norway"], ["OM", "Oman"], ["PK", "Pakistan"], ["PW", "Palau"], ["PS", "Palestinian Territories"], ["PA", "Panama"], ["PG", "Papua New Guinea"], ["PY", "Paraguay"], ["PE", "Peru"], ["PH", "Philippines"], ["PN", "Pitcairn Islands"], ["PL", "Poland"], ["PT", "Portugal"], ["PR", "Puerto Rico"], ["QA", "Qatar"], ["RO", "Romania"], ["RU", "Russia"], ["RW", "Rwanda"], ["RE", "R\u00e9union"], ["WS", "Samoa"], ["SM", "San Marino"], ["CQ", "Sark"], ["SA", "Saudi Arabia"], ["SN", "Senegal"], ["RS", "Serbia"], ["SC", "Seychelles"], ["SL", "Sierra Leone"], ["SG", "Singapore"], ["SX", "Sint Maarten"], ["SK", "Slovakia"], ["SI", "Slovenia"], ["SB", "Solomon Islands"], ["SO", "Somalia"], ["ZA", "South Africa"], ["GS", "South Georgia & South Sandwich Islands"], ["KR", "South Korea"], ["SS", "South Sudan"], ["ES", "Spain"], ["LK", "Sri Lanka"], ["BL", "St. Barth\u00e9lemy"], ["SH", "St. Helena"], ["KN", "St. Kitts & Nevis"], ["LC", "St. Lucia"], ["MF", "St. Martin"], ["PM", "St. Pierre & Miquelon"], ["VC", "St. Vincent & Grenadines"], ["SD", "Sudan"], ["SR", "Suriname"], ["SJ", "Svalbard & Jan Mayen"], ["SE", "Sweden"], ["CH", "Switzerland"], ["SY", "Syria"], ["ST", "S\u00e3o Tom\u00e9 & Pr\u00edncipe"], ["TW", "Taiwan"], ["TJ", "Tajikistan"], ["TZ", "Tanzania"], ["TH", "Thailand"], ["TL", "Timor-Leste"], ["TG", "Togo"], ["TK", "Tokelau"], ["TO", "Tonga"], ["TT", "Trinidad & Tobago"], ["TA", "Tristan da Cunha"], ["TN", "Tunisia"], ["TM", "Turkmenistan"], ["TC", "Turks & Caicos Islands"], ["TV", "Tuvalu"], ["TR", "T\u00fcrkiye"], ["UM", "U.S. Outlying Islands"], ["VI", "U.S. Virgin Islands"], ["UG", "Uganda"], ["UA", "Ukraine"], ["AE", "United Arab Emirates"], ["GB", "United Kingdom"], ["US", "United States"], ["UY", "Uruguay"], ["UZ", "Uzbekistan"], ["VU", "Vanuatu"], ["VA", "Vatican City"], ["VE", "Venezuela"], ["VN", "Vietnam"], ["WF", "Wallis & Futuna"], ["EH", "Western Sahara"], ["YE", "Yemen"], ["ZM", "Zambia"], ["ZW", "Zimbabwe"], ["AX", "\u00c5land Islands"]];
   const AGENTS = ["Instinct","Muse","Hermes","ChatGPT","Claude","Gemini","Perplexity","Other"];
+  const W = window.BCWaitlist;
   const sel = $('country');
-  let guess = 'IN';
-  const opt=(c,n)=>{const o=document.createElement('option');o.value=c;o.textContent=n;return o;};
-  sel.append(opt('IN','India'));
-  const sep=document.createElement('option'); sep.disabled=true; sep.textContent='──────────'; sel.append(sep);
-  COUNTRIES.forEach(([c,n])=>{ if(c!=='IN') sel.append(opt(c,n)); });
-  sel.value=guess;
+  W.fillCountries(sel);   // country is an active choice: no default (BUR-139)
   const box=$('agents');
   AGENTS.forEach((v,i)=>{ const inp=document.createElement('input'); inp.type='checkbox'; inp.id='agent-'+i; inp.name='agents'; inp.value=v; const lab=document.createElement('label'); lab.htmlFor=inp.id; lab.textContent=v; box.append(inp,lab); });
   box.addEventListener('change',()=>{ $('other-wrap').hidden=!document.querySelector('input[name=agents][value=Other]').checked; });
@@ -2715,7 +2718,7 @@ document.documentElement.classList.add('js');
   const modal=$('modal'), form=$('waitlist'); let lastFocus=null;
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   let scrollY0=0; const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
-  function openModal(email){ lastFocus=document.activeElement; if(lastFocus&&lastFocus.blur) lastFocus.blur(); if(email) $('email').value=email;
+  function openModal(email){ lastFocus=document.activeElement; if(lastFocus&&lastFocus.blur) lastFocus.blur(); if(email) $('email').value=email; W.markOpen();
     scrollY0=window.scrollY; const b=document.body; b.style.position='fixed'; b.style.top=(-scrollY0)+'px'; b.style.left='0'; b.style.right='0'; b.style.width='100%'; document.documentElement.classList.add('modal-open');
     modal.hidden=false; if(!touch) setTimeout(()=>$('name').focus(),30); }
   function closeModal(){ modal.hidden=true; const b=document.body; b.style.position=''; b.style.top=''; b.style.left=''; b.style.right=''; b.style.width=''; document.documentElement.classList.remove('modal-open'); document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,scrollY0); document.documentElement.style.scrollBehavior=''; if(!touch) lastFocus && lastFocus.focus && lastFocus.focus(); }
@@ -2728,7 +2731,6 @@ document.documentElement.classList.add('js');
     err.textContent=''; openModal(v);
   }));
 
-  const dbReady = (window.claude && typeof window.claude.use==='function') ? window.claude.use('db').catch(()=>null) : Promise.resolve(null);
   function setErr(fid,text){ const f=$(fid), e=f.querySelector('.err'); f.classList.toggle('bad',!!text); e.hidden=!text; e.textContent=text||''; }
   form.addEventListener('submit', async ev=>{
     ev.preventDefault();
@@ -2741,38 +2743,16 @@ document.documentElement.classList.add('js');
     check('f-country', !sel.value, 'Choose your country.');
     check('f-agents', agents.length===0, 'Pick at least one agent you use today.');
     if(!first && agents.includes('Other') && !other) check('f-agents', true, 'Tell us which other agent you use.');
+    check('f-age', !$('age').checked, 'Early access is for people 18 and older.');
     if(first){ document.querySelector('#'+first+' input, #'+first+' select')?.focus(); return; }
-    if($('company').value) return;
     const entry={ name, email, country: sel.options[sel.selectedIndex].textContent, countryCode: sel.value,
       agents: agents.filter(a=>a!=='Other').concat(other?['Other: '+other]:[]).join(', '),
       submittedAt: new Date().toISOString(), page: (location.hostname||'preview')+' (light)'+((window.BC_AB&&window.BC_AB.tag)||'') };
     btn.disabled=true; btn.textContent='Joining…';
     try{
-      if(WAITLIST_ENDPOINT){
-        if(/script\.google\.com/.test(WAITLIST_ENDPOINT)){
-          await fetch(WAITLIST_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(entry)});
-        } else {
-          const body=/formsubmit\.co/.test(WAITLIST_ENDPOINT)?Object.assign({_subject:'New Burner Card waitlist sign-up: '+entry.name,_template:'table',_captcha:'false',_replyto:entry.email},entry):entry;
-          const ac=new AbortController(); const to=setTimeout(()=>ac.abort(),15000);
-          // FormSubmit: classic form post into a hidden iframe (no fetch, no CORS)
-          clearTimeout(to);
-          await new Promise(res=>{
-            const name='fs'+Date.now(); const ifr=document.createElement('iframe'); ifr.name=name; ifr.style.display='none'; document.body.appendChild(ifr);
-            const f=document.createElement('form'); f.method='POST'; f.action=WAITLIST_ENDPOINT.replace('/ajax/','/'); f.target=name; f.style.display='none';
-            Object.entries(body).forEach(([k,v])=>{const i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=v; f.appendChild(i);});
-            document.body.appendChild(f); let done=false; const fin=()=>{ if(done) return; done=true; setTimeout(()=>{f.remove(); ifr.remove();},4000); res(); };
-            ifr.addEventListener('load',fin); setTimeout(fin,2500); f.submit();
-          });
-          const r=new Response('{}',{status:200});
-          let jr=null; try{ jr=await r.clone().json(); }catch(_){}
-          const msgTxt=jr&&(jr.message||'');
-          if(jr&&String(jr.success)==='false'&&!/activat/i.test(msgTxt)) { console.warn('Waitlist:',msgTxt); throw new Error('http'); }
-          if(!r.ok && !/activat/i.test(msgTxt)) { console.warn('Waitlist HTTP',r.status,msgTxt); throw new Error('http'); }
-        }
-      } else {
-        const db=await Promise.race([dbReady,new Promise(r=>setTimeout(()=>r(null),4000))]); if(!db) throw new Error('nostore');
-        await db.collection('waitlist').add(entry);
-      }
+      // success is shown only after the server confirms the row is saved (BUR-139)
+      await W.submit({ name, email, country_code: entry.countryCode, country: entry.country, agents: entry.agents,
+        age_18: true, hp: $('company').value, page: entry.page });
       if(window.bcTrack) window.bcTrack('ab_signup');
       [...form.children].forEach(n=>{ if(!n.matches('[data-close]')) n.remove(); });
       const d=document.createElement('div'); d.className='done';
@@ -2780,7 +2760,7 @@ document.documentElement.classList.add('js');
       d.querySelector('.p1').textContent = entry.countryCode==='IN' ? 'We\'ll email '+email+' when your invite is ready.' : 'We launch in India first. We\'ll email '+email+' when Burner Card reaches '+entry.country+'.';
       form.append(d); d.querySelector('h3').focus();
     }catch(e){ console.error('Waitlist error',e);
-      msg.textContent = (e && e.message==='nostore') ? "Sign-ups aren't switched on yet. Check back soon." : "We couldn't add you just now. Check your connection and try again.";
+      msg.textContent = (e && e.message==='nostore') ? "Sign-ups aren't switched on yet. Check back soon." : (e && e.message==='invalid') ? "Something in the form doesn't look right. Check the fields and try again." : "We couldn't add you just now. Check your connection and try again.";
       msg.hidden=false; btn.disabled=false; btn.textContent='Join the waitlist';
     }
   });

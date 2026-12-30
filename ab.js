@@ -9,7 +9,7 @@
  * - Visits are counted through ANALYTICS below. Until it's set, nothing is sent.
  */
 (function () {
-  var AB_END = '2027-01-14T00:00:00+05:30'; // set to go-live date + 14 days
+  var AB_END = '2027-01-13T21:00:00+05:30'; // started 30 Dec 2026 ~20:35 IST; runs 14 days
   var ANALYTICS = { provider: null, id: null }; // e.g. { provider: 'plausible', id: 'burnercard.in' } or { provider: 'ga4', id: 'G-XXXXXXX' }
 
   var KEY = 'bc_ab';

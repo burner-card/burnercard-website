@@ -88,6 +88,7 @@ await check('overrides: ?v=chat and ?v=old work from either URL and stick', asyn
   assert.equal(path(page), '/chat/'); assert.equal(await page.evaluate('BC_VARIANT_SOURCE'), 'override');
   await page.goto(BASE + '/'); await page.waitForFunction('window.BC_VARIANT');
   assert.equal(path(page), '/chat/', 'override did not stick');
+  assert.equal(await page.evaluate('BC_VARIANT_SOURCE'), 'sticky', 'a later plain visit should be sticky, not override');
   await page.goto(BASE + '/chat/?v=old'); await page.waitForFunction('window.BC_VARIANT');
   assert.equal(path(page), '/'); assert.equal(await page.evaluate('BC_VARIANT'), 'old');
   await page.goto(BASE + '/'); await page.waitForFunction('window.BC_VARIANT');

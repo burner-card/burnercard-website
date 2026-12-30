@@ -17,7 +17,7 @@ try { localStorage.setItem(K, x); } catch (e) {}
 d.cookie = 'bc_v=' + x + ';path=/;max-age=31536000;SameSite=Lax' + (l.protocol === 'https:' ? ';Secure' : '');
 }
 function ss(k, x) { try { if (x === undefined) { var r = sessionStorage.getItem(k); sessionStorage.removeItem(k); return r; } sessionStorage.setItem(k, x); } catch (e) { return null; } }
-if (o === 'old' || o === 'chat') { v = o; src = 'override'; set(v); }
+if (o === 'old' || o === 'chat') { v = o; src = 'override'; set(v); ss('bc_vsrc'); }
 else {
 v = get(); src = ss('bc_vsrc') || 'sticky';
 if (!v) {

@@ -40,7 +40,7 @@ class Sheet {
   records() { const [h, ...rest] = this.rows; return h ? rest.map(r => Object.fromEntries(h.map((k, i) => [k, r[i]]))) : []; }
 }
 
-export function loadGas({ props = { SHEET_ID: 'test-sheet' }, codePath } = {}) {
+export function loadGas({ props = { SHEET_ID: 'test-sheet' }, codePath, extraCode = '' } = {}) {
   const sheets = new Map();
   const ss = {
     getSheetByName: n => sheets.get(n) || null,
@@ -48,7 +48,7 @@ export function loadGas({ props = { SHEET_ID: 'test-sheet' }, codePath } = {}) {
   };
   const logs = [];
   const ctx = {
-    SpreadsheetApp: { openById: id => { if (id !== props.SHEET_ID) throw new Error('no sheet'); return ss; } },
+    SpreadsheetApp: { openById: id => { if (id !== props.SHEET_ID && id !== props.BURNER_SHEET_ID) throw new Error('no sheet'); return ss; }, getActiveSpreadsheet: () => (props.BOUND ? ss : null) },
     LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: 'application/json' }, createTextOutput: s => ({ content: s, setMimeType() { return this; } }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] ?? null }) },
@@ -62,7 +62,8 @@ export function loadGas({ props = { SHEET_ID: 'test-sheet' }, codePath } = {}) {
     console: { log: m => logs.push(String(m)), error: m => logs.push(String(m)) }
   };
   vm.createContext(ctx);
-  vm.runInContext(readFileSync(codePath, 'utf8'), ctx, { filename: 'Code.gs' });
+  vm.runInContext(readFileSync(codePath, 'utf8'), ctx, { filename: codePath.split('/').pop() });
+  if (extraCode) vm.runInContext(extraCode, ctx, { filename: 'existing.gs' });
   const post = body => JSON.parse(ctx.doPost({ postData: { contents: typeof body === 'string' ? body : JSON.stringify(body) } }).content);
   return { ctx, post, sheet: name => sheets.get(name || props.TAB_NAME || 'Burner'), logs };
 }

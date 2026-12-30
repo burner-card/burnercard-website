@@ -90,3 +90,49 @@ test('uses TAB_NAME and refuses to run without SHEET_ID', () => {
   const h = loadGas({ codePath, props: {} });
   assert.deepEqual(h.post(entry()), { ok: false, error: 'server' });
 });
+
+/* ---- BurnerWaitlist.gs: the add-on for the existing (public) waitlist project ---- */
+const hookPath = join(dirname(fileURLToPath(import.meta.url)), '../apps-script/BurnerWaitlist.gs');
+// Stand-in for the existing Hypercard project's doPost, with the one-line hook added at the top.
+const EXISTING = `
+var legacyRows = [];
+function doGet() { return ContentService.createTextOutput(JSON.stringify({ ok: true, service: 'hypercard-waitlist' })); }
+function doPost(e) {
+  var burner = burnerWaitlistRoute(e); if (burner) return burner;
+  legacyRows.push(e.postData.contents);
+  return ContentService.createTextOutput('legacy-ok');
+}`;
+const loadHook = props => loadGas({ codePath: hookPath, extraCode: EXISTING, props });
+
+test('add-on: burnercard.in sign-ups go to the Burner tab of the bound sheet and get a JSON reply', () => {
+  const g = loadHook({ BOUND: true });
+  const e = entry();
+  const r = JSON.parse(g.ctx.doPost({ postData: { contents: JSON.stringify(e) } }).content);
+  assert.equal(r.ok, true); assert.equal(r.event_id, e.event_id);
+  assert.equal(g.sheet('Burner').records()[0].variant, 'B');
+  assert.equal(g.ctx.legacyRows.length, 0);
+});
+
+test('add-on: anything without the Burner schema falls through to the existing code, unchanged', () => {
+  const g = loadHook({ BOUND: true });
+  const legacy = JSON.stringify({ name: 'Old Form', email: 'x@corp.in', page: 'hypercard.in' });
+  assert.equal(g.ctx.doPost({ postData: { contents: legacy } }).content, 'legacy-ok');
+  assert.equal(g.ctx.doPost({ postData: { contents: 'not json' } }).content, 'legacy-ok');
+  assert.equal(g.ctx.legacyRows.length, 2);
+  assert.equal(g.sheet('Burner'), undefined);
+  assert.equal(JSON.parse(g.ctx.doGet().content).service, 'hypercard-waitlist');
+});
+
+test('add-on: uses BURNER_SHEET_ID when not bound; refuses cleanly when it has neither', () => {
+  const g = loadHook({ BURNER_SHEET_ID: 'bw-sheet' });
+  assert.equal(JSON.parse(g.ctx.doPost({ postData: { contents: JSON.stringify(entry()) } }).content).ok, true);
+  const h = loadHook({});
+  assert.deepEqual(JSON.parse(h.ctx.doPost({ postData: { contents: JSON.stringify(entry()) } }).content), { ok: false, error: 'server' });
+});
+
+test('add-on: purgeBurnerTestRows and no Burner names leak into the shared global scope', () => {
+  const g = loadHook({ BOUND: true });
+  g.ctx.doPost({ postData: { contents: JSON.stringify(entry()) } });
+  assert.equal(g.ctx.purgeBurnerTestRows(), 1);
+  for (const n of ['SCHEMA', 'COLUMNS', 'handle_', 'sheet_', 'json_', 'str_', 'prop_', 'validate_', 'purgeTestRows']) assert.equal(n in g.ctx, false, n + ' leaked');
+});

@@ -28,11 +28,19 @@ var COLUMNS = [
 var LIMITS = { name: 100, email: 254, country: 80, agents: 300, other: 300 };
 var INTERNAL_DOMAINS = ['hyperface.co', 'burnercard.in', 'example.com', 'example.org', 'test.com', 'mailinator.com'];
 
+var SHEET_PROP = 'SHEET_ID';   // BurnerWaitlist.gs uses BURNER_SHEET_ID
+var ALLOW_ACTIVE = false;      // BurnerWaitlist.gs may fall back to the sheet the script is bound to
+
+// ---- standalone entry points (left out of BurnerWaitlist.gs) ----
 function doGet() {
   return json_({ ok: true, service: 'burner-waitlist', schema: SCHEMA });
 }
-
 function doPost(e) {
+  return handle_(e);
+}
+// ---- end standalone ----
+
+function handle_(e) {
   var d;
   try {
     d = JSON.parse((e && e.postData && e.postData.contents) || '');
@@ -160,9 +168,9 @@ function isInternal_(emailNorm) {
 /* ---------- sheet ---------- */
 
 function sheet_() {
-  var id = prop_('SHEET_ID');
-  if (!id) throw new Error('SHEET_ID not set');
-  var ss = SpreadsheetApp.openById(id);
+  var id = prop_(SHEET_PROP);
+  var ss = id ? SpreadsheetApp.openById(id) : (ALLOW_ACTIVE ? SpreadsheetApp.getActiveSpreadsheet() : null);
+  if (!ss) throw new Error(SHEET_PROP + ' not set');
   var name = prop_('TAB_NAME') || 'Burner';
   var sh = ss.getSheetByName(name);
   if (!sh) {

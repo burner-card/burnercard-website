@@ -1,0 +1,8 @@
+/* BUR-159 preview switcher (not part of the page design). Hidden with ?bare. */
+.pv{position:fixed;z-index:60;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(15,15,18,.88);box-shadow:0 8px 24px -10px rgba(0,0,0,.5);font:600 12px/1 'Inter',system-ui,sans-serif;max-width:calc(100vw - 16px);overflow-x:auto}
+.pv a{color:#fff;text-decoration:none;padding:9px 10px;border-radius:999px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}
+.pv a[aria-current]{background:#D4FF3A;color:#0F0F12}
+.pv a:hover{background:rgba(255,255,255,.14)}.pv a[aria-current]:hover{background:#D4FF3A}
+.pv__home{opacity:.6}
+.pv a:focus-visible{outline:2px solid #D4FF3A;outline-offset:1px}
+.pv-bare .pv{display:none}

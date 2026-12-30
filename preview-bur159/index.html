@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BUR-159 · The Chat v2 · motion iterations (preview, not live)</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{--bg:#F2F2EE;--ink:#0F0F12;--fg2:#5B5B66;--line:rgba(15,15,18,.1);--muse:#6A47F0;--sms:#1FB64A;--bur:#3346FF;--lime:#D4FF3A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Inter',system-ui,sans-serif}
+  main{max-width:1040px;margin:0 auto;padding:40px 16px 60px}
+  h1{font:800 clamp(32px,6vw,52px)/1.02 'Inter Tight','Inter',sans-serif;letter-spacing:-.04em;margin:0}
+  .tag{display:inline-block;font:700 12px 'Inter';letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--lime);padding:5px 9px;border-radius:8px;margin-bottom:14px}
+  p{color:var(--fg2);max-width:46em}
+  .grid{display:grid;gap:14px;margin-top:26px}
+  @media (min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+  a.card{display:grid;gap:6px;background:#fff;border-radius:24px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 1px 0 var(--line);border:1.5px solid transparent}
+  a.card:hover,a.card:focus-visible{border-color:var(--muse);outline:none}
+  .card b{font:700 22px/1.15 'Inter Tight','Inter',sans-serif;letter-spacing:-.02em}
+  .card span{color:var(--fg2);font-size:15px}
+  .card em{font-style:normal;font:600 13px 'Inter';color:var(--muse)}
+  .k{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lime);font:800 15px 'Inter Tight'}
+  .ref .k{background:var(--bg)}
+  ul{color:var(--fg2);padding-left:20px}
+  code{background:#fff;border-radius:6px;padding:1px 6px;font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Preview · not live</span>
+  <h1>The Chat v2: three motion iterations</h1>
+  <p>BUR-158 / BUR-159. Each page is the live v2 page (same story, copy and claims) with a different motion layer. Open one at 390 px and on desktop. The bar at the bottom of each page switches between versions; <b>Still</b> shows the reduced-motion version; <b>Replay</b> starts again from the top. The waitlist on these previews sends nothing.</p>
+  <div class="grid">
+    <a class="card" href="a/index.html"><span class="k">A</span><b>Real time</b><span>Feels like watching a real phone. Typing that lasts as long as the message, bubbles growing from their tail, the OTP typed digit by digit, the SMS dropping in with a buzz, the Burner push opening into its screen, the rule bar going over.</span><em>Closest to v2 · lowest risk</em></a>
+    <a class="card" href="b/index.html"><span class="k">B</span><b>Follow the payment</b><span>Your scroll is the clock, and scrolling back reverses it. A progress rail runs between the agent and your apps; a payment dot hops into each app and takes its colour; the rule bar fills as you scroll and goes red at ₹3,500. “Watch it happen ↓” plays the story by scrolling for you.</span><em>Most “product demo” · scroll-linked</em></a>
+    <a class="card" href="c/index.html"><span class="k">C</span><b>Big moments</b><span>Fewer, bigger beats. Stickers drop and bounce, “You” lands like a stamp, 🎉 throws confetti, apps swing in like an app switch, and the blocked payment is the climax: tag stamped, bar over, panel shakes, red pulse.</span><em>Most energy · Gen-Z</em></a>
+    <a class="card ref" href="v2/index.html"><span class="k">v2</span><b>v2 as live (reference)</b><span>The current /v2-chat-option/ page, unchanged, for comparison.</span><em>Reference</em></a>
+  </div>
+  <p style="margin-top:28px">URL options on any version: <code>?still</code> (reduced-motion version), <code>?bare</code> (hide the preview bar). Recordings, checks and notes: <code>README.md</code>.</p>
+</main>
+</body>
+</html>

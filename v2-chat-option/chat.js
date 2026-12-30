@@ -1,39 +1,47 @@
-/* Burner · The Chat (BUR-135). No dependencies.
+/* Burner · The Chat (BUR-135; reveal fail-safe and no-shift typing bubble BUR-146/152). No dependencies.
    URL option: ?still shows the final state with no motion. */
 (function () {
   var root = document.documentElement;
   var q = new URLSearchParams(location.search);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || q.has('still');
 
-  /* ---- reveal bubbles and phone notifications as they scroll in ---- */
-  var items = document.querySelectorAll('.story .m, .story .o');
+  /* ---- reveal bubbles and phone notifications as they scroll in ----
+     All story text is in the HTML; this only animates it. Fail-safe (BUR-146 §D): when several
+     items come into view at once (tall screens, jump links, crawler renderers) they appear together
+     with no "typing…" delay, and jumping to a later section reveals everything at once. */
+  var items = [].slice.call(document.querySelectorAll('.story .m, .story .o'));
+  var queue = Promise.resolve();
+  function showAll() { items.forEach(function (el) { el.classList.add('on'); }); }
   if (!reduce && 'IntersectionObserver' in window) {
     root.classList.add('js');
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        reveal(e.target);
-      });
+      var hits = es.filter(function (e) { return e.isIntersecting; });
+      hits.forEach(function (e) { io.unobserve(e.target); });
+      if (hits.length > 3) { hits.forEach(function (e) { e.target.classList.add('on'); }); return; }
+      hits.forEach(function (e) { reveal(e.target); });
     }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
     items.forEach(function (el) { io.observe(el); });
+    var jump = function () { if (/^#(how|control|faq|join)$/.test(location.hash)) { showAll(); io.disconnect(); } };
+    addEventListener('hashchange', jump); jump();
   }
 
-  // a Muse bubble shows "typing…" briefly first; everything else just slides in
-  var queue = Promise.resolve();
+  // a Muse bubble shows "typing…" briefly first; everything else just slides in.
+  // The typing bubble sits on top of the (still invisible) message, so nothing below moves.
   function reveal(el) {
     queue = queue.then(function () {
       if (el.classList.contains('on') || !el.offsetParent) { el.classList.add('on'); return; }
       if (!el.classList.contains('them')) { el.classList.add('on'); return wait(160); }
+      var parent = el.parentNode;
+      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
       var t = document.createElement('div');
       t.className = 'm them on';
       t.setAttribute('aria-hidden', 'true');
+      t.style.cssText = 'position:absolute;left:' + el.offsetLeft + 'px;top:' + el.offsetTop + 'px;margin:0;pointer-events:none';
       t.innerHTML = '<div class="b typing"><i></i><i></i><i></i></div>';
-      el.parentNode.insertBefore(t, el);
-      el.style.display = 'none';
+      parent.appendChild(t);
       return wait(650).then(function () {
-        t.remove(); el.style.display = '';
-        requestAnimationFrame(function () { el.classList.add('on'); });
+        t.remove();
+        el.classList.add('on');
         return wait(200);
       });
     });

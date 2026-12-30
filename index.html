@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="/ab.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2744,7 +2745,7 @@ document.documentElement.classList.add('js');
     if($('company').value) return;
     const entry={ name, email, country: sel.options[sel.selectedIndex].textContent, countryCode: sel.value,
       agents: agents.filter(a=>a!=='Other').concat(other?['Other: '+other]:[]).join(', '),
-      submittedAt: new Date().toISOString(), page: (location.hostname||'preview')+' (light)' };
+      submittedAt: new Date().toISOString(), page: (location.hostname||'preview')+' (light)'+((window.BC_AB&&window.BC_AB.tag)||'') };
     btn.disabled=true; btn.textContent='Joining…';
     try{
       if(WAITLIST_ENDPOINT){
@@ -2772,6 +2773,7 @@ document.documentElement.classList.add('js');
         const db=await Promise.race([dbReady,new Promise(r=>setTimeout(()=>r(null),4000))]); if(!db) throw new Error('nostore');
         await db.collection('waitlist').add(entry);
       }
+      if(window.bcTrack) window.bcTrack('ab_signup');
       [...form.children].forEach(n=>{ if(!n.matches('[data-close]')) n.remove(); });
       const d=document.createElement('div'); d.className='done';
       d.innerHTML='<span class="tk"></span><h3 tabindex="-1">You\'re on the list</h3><p class="muted p1"></p>';

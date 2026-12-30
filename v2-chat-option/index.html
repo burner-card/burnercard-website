@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F2F2EE">
 <meta name="robots" content="noindex,nofollow">
-<title>Burner · Your AI buys it. You say when. (prototype)</title>
+<title>Burner · Your AI buys it. You say when.</title>
 <meta name="description" content="Burner is one reusable card for your AI agent. Your rules, your OTP, your call.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script src="/ab.js"></script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -32,7 +33,7 @@
 <section class="hero" id="top" aria-labelledby="hero-h">
   <p class="eyebrow"><span class="dot" aria-hidden="true"></span>A card for your AI agent · 18+ · India first</p>
   <h1 id="hero-h"><span class="ln">Your AI buys it.</span> <span class="ln"><em>You</em> say when.</span></h1>
-  <p class="hero__sub">Burner is one reusable card you save into your AI agent. Your rules are checked before the bank says yes, the OTP comes to your phone, and the app shows why each payment went through or didn’t.</p>
+  <p class="hero__sub">Burner is a card you save into your AI agent. Burner checks every payment against your rules, the OTP comes to your phone, and the app shows why each payment went through or didn’t.</p>
   <div class="hero__ctas">
     <a class="btn" href="#join">Join the waitlist</a>
     <a class="btn btn--ghost" href="#chat">Watch it happen ↓</a>
@@ -78,7 +79,7 @@
             <p class="note__t">Your bank</p>
             <p class="note__x"><b class="otpcode">364125</b> is your OTP for ₹3,200 at Tripnest on card ••4242. Valid for 5 minutes.</p>
           </div>
-          <p class="o__cap">Only you see this. Burner and Muse don’t get the OTP.</p>
+          <p class="o__cap">This lands in your SMS inbox. Burner and Muse can’t read it.</p>
         </div>
       </div>
     </div>
@@ -96,7 +97,7 @@
           <div class="note note--burner">
             <p class="note__app"><span class="ic ic--b" aria-hidden="true"><svg class="wm-b" viewBox="0 0 176 230" aria-hidden="true" focusable="false"><use href="#bwm"/></svg></span>BURNER<span>now</span></p>
             <p class="note__t">Paid ₹3,200 at Tripnest</p>
-            <p class="note__x">Muse paid with your card. Checked against your 5 rules: all good ✓</p>
+            <p class="note__x">Muse paid with your card. Passed your rules ✓</p>
           </div>
           <figure class="scr scr--sheet" style="aspect-ratio:620/420"><img src="app/txn-approved.jpg" width="620" height="795" alt="Burner app: Tripnest, ₹3,200, Paid" loading="lazy"></figure>
           <p class="o__cap">Tap the notification and the payment is right there.</p>
@@ -152,29 +153,28 @@
     <li class="tile tile--card">
       <span class="tile__n">1</span>
       <h3>Save your card into your agent, once.</h3>
-      <p>Get your Burner card in the app and save it in your agent, the way you’d save any card. One card, reused every time.</p>
+      <p>Get your Burner card in the app and save it in your agent, the way you’d save any card.</p>
       <div class="vcard" aria-hidden="true"><span class="vcard__wm"><svg class="wm" viewBox="0 0 962.37 229.90" aria-hidden="true" focusable="false"><use href="#bwm"/></svg></span><span class="vcard__num">•••• •••• •••• 4242</span><span class="vcard__meta">Saved in Muse</span></div>
     </li>
     <li class="tile tile--rules">
       <span class="tile__n">2</span>
       <h3>Set rules in plain words.</h3>
-      <p>Limits, monthly budgets, things you never want to pay for. Burner checks them before the bank approves.</p>
+      <p>Limits, monthly budgets, things you never want to pay for. Burner checks every payment against them.</p>
       <ul class="stickers stickers--tile" aria-label="Example rules">
         <li class="st st--lime">Travel budget ₹3,500/mo</li>
         <li class="st st--pink">No betting apps</li>
         <li class="st st--blue">Food orders ≤ ₹2,000</li>
-        <li class="st st--ink">3 declines → freeze</li>
       </ul>
     </li>
     <li class="tile tile--otp">
       <span class="tile__n">3</span>
       <h3>The OTP comes to your phone.</h3>
-      <p>Every online payment needs an OTP. It lands in your SMS inbox, where Burner and your agent can’t see it. You type it to your agent.</p>
+      <p>Every online payment needs an OTP. It lands in your SMS inbox, which Burner and your agent can’t read. You type it into your agent’s chat yourself, only for that payment.</p>
       <div class="note note--sms note--mini" aria-hidden="true">
         <p class="note__app"><span class="ic ic--sms"></span>MESSAGES<span>now</span></p>
         <p class="note__x"><b class="otpcode">••••••</b> is your OTP for ₹3,200 at Tripnest.</p>
       </div>
-      <ul class="who" aria-label="Who gets the OTP">
+      <ul class="who" aria-label="Who can read your SMS inbox">
         <li class="who--y">You <span aria-label="yes">✓</span></li>
         <li class="who--n">Burner <span aria-label="no">✕</span></li>
         <li class="who--n">Your agent <span aria-label="no">✕</span></li>
@@ -197,10 +197,8 @@
   <div class="control__txt">
     <h2 id="control-h" tabindex="-1">Your agent shops. <em>You</em> hold the off switch.</h2>
     <ul class="checks">
-      <li><span><b>Freeze in one tap.</b> Every payment, by you or any agent, is declined until you unfreeze. Your balance stays put.</span></li>
-      <li><span><b>Rules before the bank says yes.</b> A payment that breaks one of your rules is stopped, and the app names the rule.</span></li>
-      <li><span><b>Retry-loop guard.</b> Three declines in ten minutes and the card freezes itself.</span></li>
-      <li><span><b>Prepaid.</b> Your agent can only spend what you’ve added.</span></li>
+      <li><span><b>Freeze in one tap.</b> Payments are declined until you unfreeze.</span></li>
+      <li><span><b>Your rules, on every payment.</b> A payment that breaks one of your rules is stopped, and the app names the rule.</span></li>
     </ul>
   </div>
   <div class="control__shots">
@@ -212,11 +210,11 @@
 <!-- ================= FAQ ================= -->
 <section class="faq" id="faq" aria-labelledby="faq-h">
   <h2 id="faq-h">Quick questions.</h2>
-  <details><summary>Can Burner or my agent see my OTP?</summary><p>No. The OTP is sent to your phone’s SMS inbox. Neither Burner nor your agent has access to it. You type it into your agent’s chat yourself, when you’re happy with the payment.</p></details>
-  <details><summary>Do I get a new card every time?</summary><p>No. You get one reusable Burner card and save it into your agent once.</p></details>
-  <details><summary>Which agents does it work with?</summary><p>Agents that can fill in a card form at checkout. Our demo uses Muse and Instinct.</p></details>
-  <details><summary>What happens when a rule says no?</summary><p>The payment is stopped before the bank approves it, and the Burner app shows which rule stopped it.</p></details>
-  <details><summary>Can I stop everything at once?</summary><p>Yes. Freeze the card in the app and every payment is declined until you unfreeze it.</p></details>
+  <details><summary>Can Burner or my agent see my OTP?</summary><p>The OTP is sent to your phone’s SMS inbox, which Burner and your agent can’t read. You type it into your agent’s chat yourself, only for that payment, when you’re happy with it.</p></details>
+  <details><summary>Do I get a new card every time?</summary><p>No. You save your Burner card into your agent once and it’s used for each payment.</p></details>
+  <details><summary>Which agents does it work with?</summary><p>Agents that can fill in a card form at checkout. We’ll share the list before launch.</p></details>
+  <details><summary>What happens when a rule says no?</summary><p>The payment is stopped, and the Burner app shows which rule stopped it.</p></details>
+  <details><summary>Can I stop everything at once?</summary><p>Yes. Freeze the card in the app and payments are declined until you unfreeze it.</p></details>
   <details><summary>Who can join?</summary><p>Early access is for people 18 and over, in India first.</p></details>
 </section>
 
@@ -225,21 +223,25 @@
   <h2 id="join-h" tabindex="-1">Get early access.</h2>
   <p class="wl__sub">India first, 18+. Tell us which agents you’d give the card to.</p>
   <form class="form" data-form novalidate>
-    <label class="f"><span>Name</span><input name="name" autocomplete="name" placeholder="Your name"></label>
-    <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+    <label class="f"><span>Name</span><input name="name" autocomplete="name" placeholder="Your name" required></label>
+    <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label>
+    <label class="f"><span>Country</span><select name="country" autocomplete="country" data-country required></select></label>
     <fieldset class="f"><legend>Which AI agents do you use?</legend>
       <div class="picks">
-        <label class="pick"><input type="checkbox" name="agent" value="chatgpt"><span>ChatGPT</span></label>
-        <label class="pick"><input type="checkbox" name="agent" value="claude"><span>Claude</span></label>
-        <label class="pick"><input type="checkbox" name="agent" value="gemini"><span>Gemini</span></label>
-        <label class="pick"><input type="checkbox" name="agent" value="perplexity"><span>Perplexity</span></label>
-        <label class="pick"><input type="checkbox" name="agent" value="open-instinct"><span>Open Instinct</span></label>
-        <label class="pick"><input type="checkbox" name="agent" value="other"><span>Other</span></label>
+        <label class="pick"><input type="checkbox" name="agent" value="Instinct"><span>Instinct</span></label>
+        <label class="pick"><input type="checkbox" name="agent" value="Muse"><span>Muse</span></label>
+        <label class="pick"><input type="checkbox" name="agent" value="ChatGPT"><span>ChatGPT</span></label>
+        <label class="pick"><input type="checkbox" name="agent" value="Claude"><span>Claude</span></label>
+        <label class="pick"><input type="checkbox" name="agent" value="Gemini"><span>Gemini</span></label>
+        <label class="pick"><input type="checkbox" name="agent" value="Perplexity"><span>Perplexity</span></label>
+        <label class="pick"><input type="checkbox" name="agent" value="Other" data-other-toggle><span>Other</span></label>
       </div>
+      <input class="other" name="other" type="text" placeholder="Which agent?" aria-label="Other agent name" hidden data-other>
     </fieldset>
-    <label class="age"><input type="checkbox" name="age"><span>I’m 18 or over</span></label>
-    <button class="btn btn--send" type="submit">Send <span aria-hidden="true">↑</span></button>
-    <p class="fine" role="status" data-form-status>Prototype: this form doesn’t send anything.</p>
+    <div class="hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <label class="age"><input type="checkbox" name="age" required><span>I’m 18 or over</span></label>
+    <button class="btn btn--send" type="submit">Join the waitlist <span aria-hidden="true">↑</span></button>
+    <p class="fine" role="status" aria-live="polite" data-form-status>We’ll only email you about your invite. <a href="/privacy.html">Privacy</a></p>
   </form>
 </section>
 </main>
@@ -248,9 +250,9 @@
 <footer class="foot">
   <div class="foot__in">
     <a href="#top" class="foot__wm" aria-label="burner, back to top"><svg class="wm" viewBox="0 0 962.37 229.90" role="img" aria-label="burner"><use href="#bwm"/></svg></a>
-    <nav class="foot__links" aria-label="Footer"><a href="#how">How it works</a><a href="#control">Control</a><a href="#faq">FAQ</a><a href="#join">Waitlist</a></nav>
+    <nav class="foot__links" aria-label="Footer"><a href="#how">How it works</a><a href="#control">Control</a><a href="#faq">FAQ</a><a href="#join">Waitlist</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
     <p>© 2026 Burner Card · India · 18+</p>
-    <p class="foot__fine">Prototype. Chats, SMS, bank page and app screens use test data. Muse and Instinct are demo agents; Tripnest is a demo merchant.</p>
+    <p class="foot__fine">Chats, SMS and app screens are illustrations with test data. Muse and Instinct are demo agents; Tripnest is a demo merchant.</p>
   </div>
 </footer>
 

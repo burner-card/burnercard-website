@@ -192,11 +192,13 @@
     });
     // mobile: the payment also hops back into Muse at each "back in your chat" break
     $$('.story .c:not(.c--first)').forEach(function (c) { stops.push({ el: c, hop: deco('span', 'hop hop--back', c), y: 0, back: true }); });
-    // the check run beside "Passed your rules ✓" (approved push): five dots, decoration only
+    // the check run beside "Passed your rules ✓" (approved push): three dots, decoration only.
+    // Three, not five: live v2 removed the "5 rules" count, so the dots must not bring it back (Maya).
+    var RUN_DOTS = 3;
     var okNote = $('.story .o--burner .note:not(.note--no)'), run = null, runDots = [];
     if (okNote) {
       run = deco('span', 'checkrun', okNote);
-      for (var i = 0; i < 5; i++) runDots.push(deco('i', '', run));
+      for (var i = 0; i < RUN_DOTS; i++) runDots.push(deco('i', '', run));
     }
     var rule = $('.story .rule'), bar = rule && $('.bar', rule);
     var lime = bar && $('i', bar), over = bar && $('s', bar);
@@ -236,7 +238,7 @@
       }
       rail.classList.toggle('done', reach >= threadH);
       if (run) {
-        var n = clamp(Math.floor((reach - runY) / 26) + 1, 0, 5);
+        var n = clamp(Math.floor((reach - runY) / 36) + 1, 0, RUN_DOTS);
         if (n !== run._n) { run._n = n; runDots.forEach(function (d, i) { d.classList.toggle('on', i < n); }); }
       }
       // the rule bar fills with scroll, then the ₹640 pushes it over ₹3,500 and the dot bounces back red

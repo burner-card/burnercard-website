@@ -8,12 +8,12 @@ Preview paths (Maya's): `/v2-chat-option-motion-a/`, `-b/`, `-c/`, with the swit
 ## Base, and one thing to confirm
 The pages are rebuilt from the **live** `/v2-chat-option/index.html` (commit 3e4fcb0) by `_tools/make.py`. Content markup, copy and order are identical to it. Everything decorative is added by `motion.js`, in the motion version only, so the still and no-JS HTML is byte-for-byte v2.
 
-**Maya, please confirm the base.** The rev 2 doc names `.bur135/site` (the BUR-135 workspace copy). The live page has since had the BUR-146/152 claim fixes:
+**Base: live v2 (agreed by Maya).** The rev 2 doc names `.bur135/site` (the BUR-135 workspace copy). The live page has since had the BUR-146/152 claim fixes:
 - "Checked against your 5 rules: all good ✓" is now "Passed your rules ✓".
 - "Retry-loop guard" and "Prepaid" were removed from Control.
 - The FAQ no longer names Muse and Instinct as the demo agents.
 
-Building on `.bur135/site` would bring those unconfirmed claims back, so I used live. B's five check dots therefore sit next to "Passed your rules ✓". The dots carry no words, but five of them still hint at "5 rules"; the count is one constant if you'd rather use three.
+Building on `.bur135/site` would bring those unconfirmed claims back, so I used live. **Maya agreed (18:53).** B's check dots therefore sit next to "Passed your rules ✓", and there are **three, not five**, so they don't bring back the "5 rules" count that live v2 removed (Maya's call).
 
 ## Files (`v2-chat-option-motion/assets/`)
 | File | What it is |
@@ -35,7 +35,7 @@ Building on `.bur135/site` would bring those unconfirmed claims back, so I used 
 - **Guardrail held:** every bubble and panel fades up **once** and never hides again. I checked this: scroll to the blocked part, scroll back up, and all 15 revealed items stay visible. Only decoration follows the scroll: the rail, the payment dot, the hops, the check dots and the rule bar.
 - **Desktop:** a rail fills down the divider. The payment dot rides it, hops across each connector (that connector lights up green for Messages, blue for Burner, red for blocked) and takes that app's colour.
 - **390 px (no divider):** a dot hops across each dashed gap into Messages and Burner in that app's colour, and a purple dot hops back into Muse at each "Muse · back in your chat" break. It reads, but as a small cue (a 10 px dot over a 14 px gap); see `shots/b-390-hop.png`. If it needs to read louder I'd make the dot bigger, not add a rail.
-- **Check dots:** five blue dots beside "Passed your rules ✓" fill one by one as the payment arrives. Decoration only, `aria-hidden`.
+- **Check dots:** three blue dots beside "Passed your rules ✓" fill one by one as the payment arrives. Decoration only, `aria-hidden`.
 - **Blocked:** the bar fills with scroll, crosses ₹3,500, the red hatch flashes with a 2-cycle shake, and the rail dot bounces back red (on mobile, the hop into the blocked panel bounces back). Scrolling up reverses the decoration.
 - **Performance:** the scroll handler reads only `scrollY` and positions cached on resize, so there are no layout reads per frame.
 

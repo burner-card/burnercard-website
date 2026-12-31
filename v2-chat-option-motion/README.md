@@ -1,6 +1,6 @@
 # The Chat v2: motion iterations A, B, C (BUR-159, for BUR-158 · Maya's motion-directions rev 2)
 
-**Status: done in prototype. Not live.** This is on the local branch `bur-159-motion-iterations` only: not pushed, not merged. `/v2-chat-option/` and `main` are untouched. Pages are `noindex,nofollow`, `ab.js` isn't loaded, and **the waitlist sends nothing** (no network call; it shows "Preview: nothing was sent").
+**Status: preview pages, noindex, not linked from the site.** Accepted by Maya (BUR-158) and Ava (BUR-160) for Ram's comparison; Ram hasn't picked a version, so `/v2-chat-option/` and the home page are unchanged. Built on main 7b04d0e (shared `/assets/waitlist.js`, no default country). Pages are `noindex,nofollow`, `ab.js` isn't loaded, and **the waitlist sends nothing** (no network call; it shows "Preview: nothing was sent").
 
 ## Open it
 Preview paths (Maya's): `/v2-chat-option-motion-a/`, `-b/`, `-c/`, with the switcher at `/v2-chat-option-motion/` and v2 as live at `/v2-chat-option-motion/v2/`. Serve the repo root (`python3 -m http.server`) or open `v2-chat-option-motion/index.html` from disk. No build step. The bar at the bottom of each page switches versions; **Still** shows the reduced-motion version; **Replay** starts again from the top. URL options: `?still`, `?bare` (hides the bar). B only: `?autoplay` (see "Ideas" below).

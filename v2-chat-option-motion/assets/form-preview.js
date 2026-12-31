@@ -5,11 +5,17 @@
   var form = document.querySelector('[data-form]');
   if (form) {
     var sel = form.querySelector('[data-country]');
-    var opt = function (v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
-    sel.appendChild(opt('IN', 'India'));
-    var sep = document.createElement('option'); sep.disabled = true; sep.textContent = '──────────'; sel.appendChild(sep);
-    COUNTRIES.forEach(function (c) { if (c[0] !== 'IN') sel.appendChild(opt(c[0], c[1])); });
-    sel.value = 'IN';
+    /* Country is an active choice, no default, as on live v2 (BUR-139). Uses the shared list when /assets/waitlist.js
+       is loaded; only its fillCountries() is used here, never submit(), so nothing is sent. */
+    if (window.BCWaitlist && window.BCWaitlist.fillCountries) {
+      window.BCWaitlist.fillCountries(sel);
+    } else {
+      var opt = function (v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
+      var ph = opt('', 'Select your country'); ph.selected = true; ph.disabled = true; sel.appendChild(ph);
+      sel.appendChild(opt('IN', 'India'));
+      var sep = document.createElement('option'); sep.disabled = true; sep.textContent = '──────────'; sel.appendChild(sep);
+      COUNTRIES.forEach(function (c) { if (c[0] !== 'IN') sel.appendChild(opt(c[0], c[1])); });
+    }
     var other = form.querySelector('[data-other]');
     form.querySelector('[data-other-toggle]').addEventListener('change', function (e) { other.hidden = !e.target.checked; if (e.target.checked) other.focus(); });
     var status = form.querySelector('[data-form-status]');

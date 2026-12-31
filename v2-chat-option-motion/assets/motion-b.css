@@ -1,0 +1,92 @@
+/* B · Follow the payment (BUR-159, Maya's motion-directions rev 2). The payment is the thread you
+   follow. Guardrail: only decoration is scroll-linked (the rail, the payment dot, the hops, the
+   check run, the rule bar fill). Every bubble and panel reveals once and then stays readable,
+   however you scroll, stop or jump. */
+:root{--b-muse:#6A47F0;--b-sms:#1FB64A;--b-bur:#3346FF;--b-no:#D93445}
+
+/* ---------- hero: slower entrance; stickers then drift with scroll (motion.js) ---------- */
+.mo .eyebrow{animation:b-fade .9s var(--soft) both}
+.mo .hero h1 .ln{animation:b-rise 1.1s var(--soft) both}
+.mo .hero h1 .ln:nth-child(2){animation-delay:.18s}
+.mo .hero__sub{animation:b-rise 1s var(--soft) .4s both}
+.mo .hero__ctas{animation:b-rise 1s var(--soft) .55s both}
+.mo .hero .st{animation:b-st .9s var(--soft) both}
+.mo .hero .st:nth-child(1){animation-delay:.8s}.mo .hero .st:nth-child(2){animation-delay:.95s}.mo .hero .st:nth-child(3){animation-delay:1.1s}
+@keyframes b-fade{from{opacity:0}}
+@keyframes b-rise{from{opacity:0;translate:0 .8em}}
+@keyframes b-st{from{opacity:0;scale:.85}}
+
+/* ---------- chat: each bubble and panel fades up once ---------- */
+.mo .story .m,.mo .story .o{translate:0 14px;transition:opacity .45s var(--soft),translate .5s var(--soft)}
+.mo .story .m.on,.mo .story .o.on{translate:none}
+.mo .story .chips button{transition:opacity .3s,background .15s,color .15s}
+/* the app crops still get their small beats once revealed */
+.mo .story .o.on .ov--paid,.mo .story .o.on .ov--pill{opacity:0;transition:opacity .2s .6s}
+.mo .story .o.on .ov--paid-ring,.mo .story .o.on .ov--pill-ring{animation:b-ring .6s var(--soft) .6s}
+.mo .story .o.on .ov--strike{animation:b-strike 1.4s var(--soft) .4s both}
+@keyframes b-ring{0%{opacity:.9;scale:.85}100%{opacity:0;scale:1.25 1.5}}
+@keyframes b-strike{0%{scale:0 1;opacity:1}25%{scale:1 1;opacity:1}75%{opacity:1}100%{scale:1 1;opacity:0}}
+/* the rule bar is driven by scroll (inline scale); starts empty */
+.mo .story .bar i,.mo .story .bar s{scale:0 1}
+
+/* ---------- the progress rail + payment dot (desktop, down the divider) ---------- */
+.thread{position:relative}
+.rail{display:none}
+@media (min-width:1040px){
+  .rail{display:block;position:absolute;left:50%;top:24px;bottom:24px;width:4px;margin-left:-2px;pointer-events:none;z-index:2}
+  .rail__fill{position:absolute;inset:0;border-radius:3px;background:linear-gradient(var(--b-muse),var(--b-sms) 22%,var(--b-bur) 45%,var(--b-bur) 62%,var(--b-no) 80%,var(--b-muse));transform-origin:center top;scale:1 0}
+  .rail__dot{position:absolute;left:50%;top:0;width:16px;height:16px;margin:-8px 0 0 -8px}
+  .rail__dot i{position:absolute;inset:0;border-radius:50%;background:var(--b-muse);outline:3px solid var(--bg)}
+  .rail__dot[data-app=sms] i{background:var(--b-sms)}
+  .rail__dot[data-app=burner] i{background:var(--b-bur)}
+  .rail__dot[data-app=no] i{background:var(--b-no)}
+  .rail__dot.bounce i{animation:b-bounce .6s var(--soft)}
+  .rail.done .rail__dot{opacity:0;transition:opacity .3s}
+}
+/* the dot bounces back red off the rule that said no */
+@keyframes b-bounce{0%{translate:0 0}30%{translate:-18px -10px;scale:1.25}60%{translate:0 0;scale:.9}80%{translate:-6px -3px}100%{translate:0 0;scale:1}}
+
+/* ---------- hops: a dot jumps across each connector in the app's colour ---------- */
+.o[data-app=sms]{--app:var(--b-sms)}.o[data-app=burner]{--app:var(--b-bur)}.o[data-app=no]{--app:var(--b-no)}
+.mo .story .beat .o.hit::before{background:var(--app)}
+.hop{position:absolute;left:50%;top:-16px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--app,var(--b-muse));opacity:0;pointer-events:none;z-index:2}
+.hop--back{--app:var(--b-muse)}
+/* mobile: across the dashed gap into each app, and back into Muse at "back in your chat" */
+.o.hit>.hop,.c.hit>.hop{animation:b-hop-v .6s var(--soft)}
+.o[data-app=no].hit>.hop{animation:b-hop-no .9s var(--soft)}
+@keyframes b-hop-v{0%{opacity:1;translate:0 0;scale:1}100%{opacity:0;translate:0 16px;scale:.4}}
+@keyframes b-hop-no{0%{opacity:1;translate:0 0}40%{opacity:1;translate:0 15px;scale:1.2}100%{opacity:0;translate:0 -6px;scale:.6}}
+@media (min-width:1040px){
+  .hop--back{display:none}
+  .mo .story .beat .o::after{transition:scale .3s var(--snap)}
+  .mo .story .beat .o.hit::after{background:var(--app);border-color:var(--app);scale:1.25}
+  .o>.hop{left:-40px;top:24px;margin:0}
+  .o.hit>.hop{animation:b-hop-h .6s var(--soft)}
+  .o[data-app=no].hit>.hop{animation:b-hop-h-no .9s var(--soft)}
+  @keyframes b-hop-h{0%{opacity:1;translate:0 0}100%{opacity:0;translate:40px 0;scale:.4}}
+  @keyframes b-hop-h-no{0%{opacity:1;translate:0 0}45%{opacity:1;translate:36px 0;scale:1.2}100%{opacity:0;translate:4px 0;scale:.6}}
+}
+
+/* ---------- the check run beside "Passed your rules ✓": three dots fill as the payment arrives ---------- */
+.mo .story .o .note{position:relative}
+.checkrun{position:absolute;right:14px;bottom:14px;display:flex;gap:4px}
+.checkrun i{position:relative;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--b-bur)}
+.checkrun i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--b-bur);scale:0;transition:scale .25s var(--snap)}
+.checkrun i.on::after{scale:1}
+
+/* ---------- the rule bar crosses ₹3,500: red hatch flashes, 2-cycle shake ---------- */
+.rule.over{animation:b-shake .24s linear}
+.rule.over .bar s::after{animation:b-flash .48s linear}
+.rule.over::after{animation:b-redring .8s var(--soft)}
+@keyframes b-shake{12.5%{translate:-3px 0}37.5%{translate:3px 0}62.5%{translate:-3px 0}87.5%{translate:3px 0}}
+@keyframes b-flash{0%,50%,100%{opacity:0}25%,75%{opacity:.55}}
+@keyframes b-redring{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.06 1.18}}
+
+/* ---------- below the chat ---------- */
+.mo .feed li{opacity:0;translate:26px 0;transition:opacity .4s,translate .55s var(--soft)}
+.mo .tile.in .feed li{opacity:1;translate:none}
+.mo .tile.in .feed li:nth-child(2){transition-delay:.25s}
+.mo .tile.in .feed__amt s::after{scale:1 1;transition:scale .4s var(--soft) .8s}
+.mo .control__shots .scr[data-in]{translate:0 40px}
+.mo .control__shots .scr[data-in]:nth-child(2){transition-delay:.18s}
+.mo .control__shots .scr[data-in].in{translate:none}

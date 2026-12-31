@@ -1,0 +1,189 @@
+/* Burner · The Chat · motion, version A "Real time" (BUR-162). Loaded after styles.css.
+   Ported from the BUR-159 previews: shared rules (motion.css) then A's own (motion-a.css), B and C parts removed.
+   .mo    = motion on (set in <head> before first paint)
+   .still = reduced motion or ?still: exactly v2's final page, nothing hidden, nothing added.
+   Everything animates opacity or the translate / scale / rotate properties only. */
+:root{--spring:cubic-bezier(.2,1.25,.35,1);--soft:cubic-bezier(.2,.8,.2,1);--snap:cubic-bezier(.3,1.6,.5,1);--sheet:#F5F6FC;--paid:#1E8E4E}
+
+/* same layout in every state */
+[data-motion] .hero h1 .ln{display:inline-block}
+[data-motion] .story{overflow-x:clip}
+.bar i,.bar s{transform-origin:left center}
+
+/* ---------- chat: hidden until revealed ---------- */
+.mo .story .m,.mo .story .o,.mo .story [data-chips] button{opacity:0}
+.mo .story .m.on,.mo .story .o.on{opacity:1}
+.mo .story .chips.on button{opacity:1}
+.mo .story .m.tp{opacity:1}
+
+/* the typed OTP: six digits appear one by one (spans added by motion.js) */
+.mo .otp-typed span{opacity:0}
+.mo .on .otp-typed span{opacity:1;transition:opacity .01s calc(var(--d) * 110ms + 80ms)}
+.mo .now .otp-typed span{transition:none}
+
+/* reactions pop ~350 ms after their bubble */
+.mo .story .react{scale:0;transition:scale .4s var(--snap) .35s}
+.mo .story .on .react{scale:1}
+
+/* ---------- overlays on the payment crops (motion only, aria-hidden) ---------- */
+.mo .story .scr{position:relative}
+.ov{position:absolute;pointer-events:none;display:block}
+.ov--cover{background:var(--sheet)}
+.ov--paid,.ov--paid-ring{left:40.2%;top:85.2%;width:19.6%;height:12.6%}
+.ov--pill,.ov--pill-ring{left:27.8%;top:83.9%;width:44.4%;height:12.4%}
+.ov--ring{border-radius:999px;border:2px solid var(--paid);opacity:0}
+.ov--pill-ring{border-color:var(--red)}
+.ov--strike{left:34.6%;width:30.8%;top:69.4%;height:1.7%;border-radius:2px;background:var(--red);scale:0 1;transform-origin:left center}
+.mo .story .now .ov--cover{opacity:0}
+
+/* ---------- the rule bar can overshoot ₹3,500 (motion only) ---------- */
+.mo .story .bar{overflow:visible}
+.mo .story .bar s{border-radius:0 99px 99px 0}
+.mo .story .bar s::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0}
+.mo .story .bar::after{content:"";position:absolute;right:-1px;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:#fff;opacity:0}
+.mo .story .o:not(.on) .bar i,.mo .story .o:not(.on) .bar s{scale:0 1}
+.mo .story .rule{position:relative}
+.mo .story .rule::after{content:"";position:absolute;inset:0;border-radius:20px;border:3px solid var(--red);opacity:0;pointer-events:none}
+
+/* the struck-through ₹640 in the feed draws its line (still: normal line-through) */
+.mo .feed__amt s{text-decoration:none;position:relative}
+.mo .feed__amt s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;border-radius:2px;background:currentColor;scale:0 1;transform-origin:left center}
+
+/* ---------- below the chat: [data-in] is set by motion.js ---------- */
+.mo [data-in]{opacity:0;translate:0 22px;transition:opacity .5s var(--soft),translate .6s var(--soft);transition-delay:calc(var(--i,0) * 70ms)}
+.mo [data-in].in{opacity:1;translate:none}
+
+/* ---------- waitlist send: a bubble flies off ---------- */
+.form{position:relative}
+.fly{position:absolute;width:44px;height:44px;border-radius:22px 22px 6px 22px;background:var(--muse-ink,#6A47F0);color:#fff;display:grid;place-items:center;font:700 20px var(--body);pointer-events:none;animation:bc-fly 1.1s var(--soft) forwards;z-index:2}
+@keyframes bc-fly{0%{opacity:0;scale:.6}15%{opacity:1;scale:1.05}100%{opacity:0;translate:30px -170px;scale:.7}}
+.btn--send.sent{animation:bc-sent .5s var(--snap)}
+@keyframes bc-sent{0%{scale:.94}60%{scale:1.04}100%{scale:1}}
+
+/* the inserted quick-reply bubble */
+.mo .sent-chip .b{animation:bc-chip .45s var(--spring) both;transform-origin:100% 100%}
+@keyframes bc-chip{from{opacity:0;scale:.6;translate:0 10px}}
+
+/* kill switch for items shown at once by a fail-safe (jump link, keyboard, fast scroll) */
+.mo .story .now,.mo .story .now *,.mo .story .now::before,.mo .story .now::after,.mo .story .now *::before,.mo .story .now *::after{transition-delay:0s!important;animation:none!important}
+
+@media (prefers-reduced-motion:reduce){.fly,.ov{display:none}}
+
+/* A · Real time (BUR-159, Maya's motion-directions rev 2). Calm, believable chat realism.
+   Order inside the story: SMS drops in with a buzz → "364125" typed digit by digit → Burner push
+   drops → its payment screen slides up beneath it → ✓ Paid pops last. Blocked: red title → ₹640
+   strike drawn → "Blocked by your rule" → rule bar fills with a short red overshoot past ₹3,500. */
+
+/* ---------- hero ---------- */
+.mo .eyebrow{animation:a-down .6s var(--soft) both}
+.mo .hero h1 .ln{animation:a-rise .8s var(--soft) both}
+.mo .hero h1 .ln:nth-child(1){animation-delay:.08s}
+.mo .hero h1 .ln:nth-child(2){animation-delay:.22s}
+/* "You": purple underline sweep (also in the still version, so the end frame = the still frame) */
+[data-motion=a] .hero h1 em{position:relative}
+[data-motion=a] .hero h1 em::after{content:"";position:absolute;left:.12em;right:.12em;bottom:.06em;height:.07em;border-radius:.04em;background:var(--muse-ink);transform-origin:left center}
+.mo .hero h1 em::after{animation:a-sweep .6s var(--soft) .8s both}
+.mo .hero__sub{animation:a-rise .7s var(--soft) .42s both}
+.mo .hero__ctas{animation:a-rise .7s var(--soft) .54s both}
+/* stickers drop in one after another */
+.mo .hero .st{animation:a-drop .6s var(--spring) both}
+.mo .hero .st:nth-child(1){animation-delay:1.05s}
+.mo .hero .st:nth-child(2){animation-delay:1.2s}
+.mo .hero .st:nth-child(3){animation-delay:1.35s}
+@keyframes a-rise{from{opacity:0;translate:0 .5em}}
+@keyframes a-down{from{opacity:0;translate:0 -8px}}
+@keyframes a-sweep{from{scale:0 1}}
+@keyframes a-drop{from{opacity:0;translate:0 -56px}}
+
+/* ---------- the desktop divider grows down as the chat arrives ---------- */
+.mo .thread::after{scale:1 0;transform-origin:center top;transition:scale 1.8s var(--soft) .2s}
+.mo .thread.grow::after{scale:1 1}
+
+/* ---------- bubbles grow from their tail ---------- */
+.mo .story .m{transition:opacity .2s}
+.mo .story .m .b{scale:.55;translate:0 8px;transform-origin:0 100%;transition:scale .45s var(--spring),translate .45s var(--spring)}
+.mo .story .me .b{transform-origin:100% 100%}
+.mo .story .m.on .b{scale:1;translate:none}
+.mo .story .m.tp .b{animation:a-tp .3s var(--spring) both}
+@keyframes a-tp{from{scale:.5;opacity:0}}
+
+/* ---------- other apps ---------- */
+.mo .story .o{translate:0 12px;transition:opacity .35s,translate .5s var(--soft)}
+.mo .story .o.on{translate:none}
+.mo .story .o .note,.mo .story .o .scr,.mo .story .o .rule,.mo .story .o .o__cap{opacity:0}
+/* notifications drop in like phone notifications */
+.mo .story .o .note{translate:0 -26px;scale:.95}
+.mo .story .o.on .note{opacity:1;translate:none;scale:1;transition:opacity .3s .22s,translate .6s var(--spring) .22s,scale .6s var(--spring) .22s}
+/* the SMS buzzes: ±2 px, 2 cycles */
+.mo .story .o--sms.on .note{animation:a-buzz .3s linear .85s}
+@keyframes a-buzz{12.5%{translate:-2px 0}37.5%{translate:2px 0}62.5%{translate:-2px 0}87.5%{translate:2px 0}}
+/* and its code gets a green underline (Kiran) */
+.mo .story .otpcode{position:relative}
+.mo .story .otpcode::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;border-radius:2px;background:var(--sms);scale:0 1;transform-origin:left center}
+.mo .story .o.on .otpcode::after{scale:1 1;transition:scale .45s var(--soft) .95s}
+/* the payment screen slides up beneath the push */
+.mo .story .o .scr{translate:0 28px}
+.mo .story .o.on .scr{opacity:1;translate:none;transition:opacity .35s .75s,translate .6s var(--soft) .75s}
+.mo .story .o.on .o__cap{opacity:1;transition:opacity .5s 1.2s}
+/* ✓ Paid pops last */
+.mo .story .o.on .ov--paid{opacity:0;transition:opacity .2s 1.35s}
+.mo .story .o.on .ov--paid-ring{animation:a-ring .6s var(--soft) 1.35s}
+@keyframes a-ring{0%{opacity:.9;scale:.85}100%{opacity:0;scale:1.25 1.5}}
+/* blocked: strike drawn → pill → rule card → bar fills with a short red overshoot */
+.mo .story .o.on .ov--strike{animation:a-strike 1.6s var(--soft) 1.25s both}
+@keyframes a-strike{0%{scale:0 1;opacity:1}22%{scale:1 1;opacity:1}75%{opacity:1}100%{scale:1 1;opacity:0}}
+.mo .story .o.on .ov--pill{opacity:0;transition:opacity .2s 1.7s}
+.mo .story .o.on .ov--pill-ring{animation:a-ring .6s var(--soft) 1.7s}
+.mo .story .o .rule{translate:0 16px}
+.mo .story .o.on .rule{opacity:1;translate:none;transition:opacity .4s 1.95s,translate .5s var(--soft) 1.95s}
+.mo .story .o.on .bar i{scale:1 1;transition:scale .8s var(--soft) 2.25s}
+.mo .story .o.on .bar s{animation:a-over .8s cubic-bezier(.3,.7,.4,1) 3.05s both}
+@keyframes a-over{0%{scale:0 1}50%{scale:2.13 1}100%{scale:1 1}}
+.mo .story .o.on .bar::after{animation:a-mark 1.2s ease-out 2.95s both}
+@keyframes a-mark{0%,100%{opacity:0}25%,70%{opacity:1}}
+/* connectors draw out from the chat */
+.mo .story .beat .o::before{scale:1 0;transform-origin:center top;transition:scale .3s var(--soft) .05s}
+.mo .story .beat .o.on::before{scale:1 1}
+@media (min-width:1040px){
+  .mo .story .beat .o::before{scale:0 1;transform-origin:left center}
+  .mo .story .beat .o.on::before{scale:1 1}
+  .mo .story .beat .o::after{scale:0;transition:scale .35s var(--snap)}
+  .mo .story .beat .o.on::after{scale:1}
+}
+
+/* ---------- quick replies arrive one after another ---------- */
+.mo .story .chips button{translate:0 8px;transition:opacity .3s,translate .45s var(--spring),background .15s,color .15s}
+.mo .story .chips.on button{translate:none}
+.mo .story .chips.on button:nth-child(2){transition-delay:.12s}
+.mo .story .chips.on button:nth-child(3){transition-delay:.24s}
+.mo .story .chips.on button:hover,.mo .story .chips.on button:focus-visible{transition-delay:0s}
+
+/* ---------- how it works ---------- */
+.mo .tile--card .vcard{translate:40px 10px;rotate:6deg;opacity:0;transition:translate .8s var(--soft) .3s,rotate .8s var(--soft) .3s,opacity .5s .3s}
+.mo .tile--card.in .vcard{translate:none;rotate:none;opacity:1}
+.mo .stickers--tile .st{opacity:0;translate:0 -30px;transition:opacity .3s,translate .5s var(--spring)}
+.mo .tile.in .stickers--tile .st{opacity:1;translate:none}
+.mo .tile.in .stickers--tile .st:nth-child(1){transition-delay:.35s}
+.mo .tile.in .stickers--tile .st:nth-child(2){transition-delay:.5s}
+.mo .tile.in .stickers--tile .st:nth-child(3){transition-delay:.65s}
+.mo .who li{opacity:0;translate:0 8px;transition:opacity .3s,translate .4s var(--spring)}
+.mo .tile.in .who li{opacity:1;translate:none}
+.mo .tile.in .who li:nth-child(1){transition-delay:.45s}
+.mo .tile.in .who li:nth-child(2){transition-delay:.7s}
+.mo .tile.in .who li:nth-child(3){transition-delay:.85s}
+.mo .tile.in .who--n{animation:a-no .4s ease-in-out 1.3s}
+@keyframes a-no{25%{translate:-3px 0}50%{translate:3px 0}75%{translate:-2px 0}}
+.mo .feed li{opacity:0;translate:26px 0;transition:opacity .4s,translate .55s var(--soft)}
+.mo .tile.in .feed li{opacity:1;translate:none}
+.mo .tile.in .feed li:nth-child(1){transition-delay:.35s}
+.mo .tile.in .feed li:nth-child(2){transition-delay:.6s}
+.mo .tile.in .feed__amt s::after{scale:1 1;transition:scale .4s var(--soft) 1.15s}
+.mo .feed--no .feed__ic::after{scale:0;transition:scale .35s var(--snap)}
+.mo .tile.in .feed--no .feed__ic::after{scale:1;transition-delay:1.3s}
+
+/* ---------- control ---------- */
+.mo .checks li::before{scale:0;transition:scale .35s var(--snap)}
+.mo .checks li.in::before{scale:1;transition-delay:calc(var(--i,0) * 70ms + .2s)}
+.mo .control__shots .scr[data-in]{translate:0 40px}
+.mo .control__shots .scr[data-in]:nth-child(2){transition-delay:.18s}
+.mo .control__shots .scr[data-in].in{translate:none}

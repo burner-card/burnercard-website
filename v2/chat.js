@@ -1,5 +1,7 @@
 /* Burner · The Chat (BUR-135; reveal fail-safe and no-shift typing bubble BUR-146/152). No dependencies.
-   URL option: ?still shows the final state with no motion. */
+   URL option: ?still shows the final state with no motion.
+   BUR-162: motion.js (version A, loaded first) runs the chat reveal and the quick replies. The two
+   sections below run only if motion.js didn't load, as a fallback. The waitlist always runs here. */
 (function () {
   var root = document.documentElement;
   var q = new URLSearchParams(location.search);
@@ -9,10 +11,11 @@
      All story text is in the HTML; this only animates it. Fail-safe (BUR-146 §D): when several
      items come into view at once (tall screens, jump links, crawler renderers) they appear together
      with no "typing…" delay, and jumping to a later section reveals everything at once. */
+  var motion = !!window.BC_MOTION;
   var items = [].slice.call(document.querySelectorAll('.story .m, .story .o'));
   var queue = Promise.resolve();
   function showAll() { items.forEach(function (el) { el.classList.add('on'); }); }
-  if (!reduce && 'IntersectionObserver' in window) {
+  if (!motion && !reduce && 'IntersectionObserver' in window) {
     root.classList.add('js');
     var io = new IntersectionObserver(function (es) {
       var hits = es.filter(function (e) { return e.isIntersecting; });
@@ -50,7 +53,7 @@
 
   /* ---- quick-reply chips: reply in the thread, then go to the section ---- */
   var chips = document.querySelector('[data-chips]');
-  if (chips) chips.addEventListener('click', function (ev) {
+  if (chips && !motion) chips.addEventListener('click', function (ev) {
     var btn = ev.target.closest('button[data-go]');
     if (!btn) return;
     var target = document.getElementById(btn.getAttribute('data-go'));
@@ -104,6 +107,7 @@
         country: sel.options[sel.selectedIndex].textContent, countryCode: sel.value,
         agents: agents.filter(function (a) { return a !== 'Other'; }).concat(oth ? ['Other: ' + oth] : []).join(', '),
         submittedAt: new Date().toISOString(),
+        // BUR-162: the page moved to /v2/, but the label stays '/v2-chat-option' so the sheet's per-page counts and the A/B comparison don't break
         page: (location.hostname || 'preview') + '/v2-chat-option' + (ab.tag || (ab.variant === 'direct' ? ' · direct link' : ''))
       };
       btn.disabled = true; btn.textContent = 'Joining…';
@@ -112,6 +116,7 @@
         age_18: true, hp: form.querySelector('[name=company]').value, page: entry.page })
         .then(function () {
           if (window.bcTrack) window.bcTrack('ab_signup');
+          form.dispatchEvent(new CustomEvent('bc:sent', { bubbles: true })); // motion.js: the send animation
           btn.textContent = 'You’re on the list ✓';
           status.textContent = entry.countryCode === 'IN'
             ? 'We’ll email ' + email + ' when your invite is ready.'

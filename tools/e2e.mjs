@@ -1,4 +1,4 @@
-// Browser checks for the BUR-139 form additions on both A (/) and B (/v2-chat-option/) (BUR-152).
+// Browser checks for the BUR-139 form additions on both A (/) and B (/v2/, formerly /v2-chat-option/) (BUR-152).
 // Uses the live ab.js unchanged and apps-script/Code.gs behind tools/dev-server.mjs.
 //   node tools/dev-server.mjs &   PUPPETEER_DIR=/path/with/puppeteer-core node tools/e2e.mjs [--shots dir]
 import { createRequire } from 'node:module';
@@ -87,7 +87,7 @@ await check('A: saves variant A with the same page tag, UTMs, fbclid/fbc, event 
 await check('B (via the live ab.js redirect): 18+ and country required; saves variant B with its page tag and UTMs', async () => {
   const { ctx, page, errors } = await fresh();
   await page.goto(BASE + '/?v=b&test=1&utm_source=meta&utm_content=c02_feed_booked&adset_id=1202002&fbclid=IwAR_B');
-  await page.waitForFunction('window.BCWaitlist'); assert.equal(path(page), '/v2-chat-option/');
+  await page.waitForFunction('window.BCWaitlist'); assert.equal(path(page), '/v2/');
   const before = (await rows()).length;
   await fillB(page, { email: `qa.b.${RUN}@example.com`, age: false, country: null });
   await page.click('[data-form] [type=submit]'); await pause(400);
@@ -143,7 +143,7 @@ await check('honeypot is enforced by the server on both A and B (row flagged, vi
 
 await check('B opened by direct link is recorded as variant "direct"', async () => {
   const { ctx, page } = await fresh();
-  await page.goto(BASE + '/v2-chat-option/?test=1'); await fillB(page, { email: `qa.b.direct.${RUN}@example.com` });
+  await page.goto(BASE + '/v2/?test=1'); await fillB(page, { email: `qa.b.direct.${RUN}@example.com` });
   await page.click('[data-form] [type=submit]'); await doneB(page);
   const r = (await rows()).at(-1);
   assert.equal(r.variant, 'direct'); assert.equal(r.page, 'localhost/v2-chat-option · direct link');
@@ -153,7 +153,7 @@ await check('B opened by direct link is recorded as variant "direct"', async () 
 await check('the A/B split itself still works (ab.js unchanged): ?v=b → B, sticky; ?v=a → A, sticky', async () => {
   const { ctx, page } = await fresh();
   const go = async u => { await page.goto(BASE + u, { waitUntil: 'domcontentloaded' }); await page.waitForFunction('window.BC_AB'); return [path(page), await page.evaluate('BC_AB.variant')]; };
-  assert.deepEqual(await go('/?v=b'), ['/v2-chat-option/', 'B']); assert.deepEqual(await go('/'), ['/v2-chat-option/', 'B']);
+  assert.deepEqual(await go('/?v=b'), ['/v2/', 'B']); assert.deepEqual(await go('/'), ['/v2/', 'B']);
   assert.deepEqual(await go('/?v=a'), ['/', 'A']); assert.deepEqual(await go('/'), ['/', 'A']);
   await ctx.close();
 });

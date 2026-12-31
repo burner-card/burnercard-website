@@ -1,4 +1,4 @@
-/* Burner Card waitlist: shared by A (/) and B (/v2-chat-option/) of the live A/B test (ab.js).
+/* Burner Card waitlist: shared by A (/) and B (/v2/) of the live A/B test (ab.js).
    BUR-152, fields per BUR-139. ab.js is not changed: the variant comes from window.BC_AB.
    - Sends one JSON entry to the Burner waitlist Apps Script (apps-script/Code.gs).
    - Resolves only when the server confirms the row is saved ({ok:true, event_id}).

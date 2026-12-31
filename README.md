@@ -11,9 +11,9 @@ The site is built from the hypercard.in pages, which belong to Hyperface: every 
 | A | @ | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
 | CNAME | www | burner-card.github.io |
 
-## A/B test: home page (A) vs /v2-chat-option/ (B)
+## A/B test: home page (A) vs /v2/ (B)
 
-`ab.js` is loaded first on both pages. New visitors to `/` are split 50/50 and remembered in localStorage; B visitors are sent to `/v2-chat-option/`. Crawlers are never redirected. `?v=a` / `?v=b` force a version.
+`ab.js` is loaded first on both pages. New visitors to `/` are split 50/50 and remembered in localStorage; B visitors are sent to `/v2/`. (B was at `/v2-chat-option/` until 31 Dec 2026; that address now redirects to `/v2/` and keeps the query string and #hash, BUR-162. Sign-ups from B keep the `page` label `…/v2-chat-option · AB test B` so counts stay comparable.) Crawlers are never redirected. `?v=a` / `?v=b` force a version.
 
 - **Dates:** started 30 Dec 2026; ends 13 Jan 2027, 21:00 IST (`AB_END` in `ab.js`). After it, everyone sees A.
 - **Sign-ups:** both forms use `assets/waitlist.js` and post to the same sheet. Each sign-up records name, email, country (chosen, with no default), agents, 18+ ticked, the variant (`A`/`B`/`direct`), UTMs and ad IDs, `fbclid`/`fbc`/`fbp`, an event id and how long the form was open. "You're on the list" shows only after the script confirms the row is saved, and the script checks the honeypot. Add `?test=1` to flag a QA sign-up. The `page` column ends in `· AB test A` or `· AB test B` (`· direct link` = opened v2 by link, outside the test).

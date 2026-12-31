@@ -1,6 +1,6 @@
 # Burner waitlist endpoint (Apps Script)
 
-`Code.gs` receives sign-ups from both A/B variants (`/` = A and `/v2-chat-option/` = B) and appends them to a **Burner** tab in the existing waitlist spreadsheet. It's a separate Apps Script project, so the Hypercard script, its endpoint and its tabs are left alone.
+`Code.gs` receives sign-ups from both A/B variants (`/` = A and `/v2/` = B; B was at `/v2-chat-option/` until 31 Dec 2026 and that address redirects) and appends them to a **Burner** tab in the existing waitlist spreadsheet. It's a separate Apps Script project, so the Hypercard script, its endpoint and its tabs are left alone.
 
 ## Two ways to install
 
@@ -49,7 +49,7 @@ After testing, run `purgeTestRows` from the editor's function menu. It deletes e
 
 `row_id, server_ts, server_ts_ist, client_ts, name, email, email_norm, country_code, country, age_18_confirmed, agents, variant, page, utm_source, utm_medium, utm_campaign, utm_content, utm_term, campaign_id, adset_id, ad_id, placement, site_source, fbclid, fbc, fbp, event_id, form_open_ms, honeypot, user_agent, referrer, landing_url, test, bot_flag, dup_of, legit_l1, exclude_reason, verify_sent_at, verified_at, capi_status, schema`
 
-`variant` comes from `ab.js`: `A`, `B`, `direct` (opened `/v2-chat-option/` by link, outside the test) or `none` (after the test ends). `page` keeps the same tag as before (`… · AB test A`), so rows here line up with rows saved in the Hypercard tab before the switch.
+`variant` comes from `ab.js`: `A`, `B`, `direct` (opened `/v2/` by link, outside the test) or `none` (after the test ends). `page` keeps the same tag as before (`… · AB test A`), so rows here line up with rows saved in the Hypercard tab before the switch.
 
 ## Tests
 

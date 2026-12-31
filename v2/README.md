@@ -1,4 +1,6 @@
-# v2-chat-option: Burner website direction I "The Chat" (BUR-135)
+# v2: Burner website direction I "The Chat" (BUR-135)
+
+At `/v2/` since 31 Dec 2026 (BUR-162; was `/v2-chat-option/`, which now redirects here keeping the query string and #hash). Waitlist sign-ups keep the `page` label `…/v2-chat-option · AB test B`.
 
 Version B of the burnercard.in A/B test (`ab.js` at the site root). It carries `noindex,nofollow`. Its waitlist form posts to the same sheet as the home page, tagged with the A/B version.
 

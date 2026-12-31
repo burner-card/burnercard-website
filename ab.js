@@ -1,4 +1,4 @@
-/* A/B test: burnercard.in home page (A) vs /v2-chat-option/ (B). BUR-135.
+/* A/B test: burnercard.in home page (A) vs /v2/ (B). BUR-135. B moved from /v2-chat-option/ to /v2/ on 31 Dec 2026 (BUR-162).
  *
  * - New visitors to the home page are split 50/50 and remembered in localStorage,
  *   so each person sees the same version on every visit.
@@ -15,7 +15,7 @@
   var KEY = 'bc_ab';
   var running = Date.now() < Date.parse(AB_END);
   var bot = /bot|crawl|spider|slurp|facebookexternalhit|preview|lighthouse|headless/i.test(navigator.userAgent || '');
-  var onB = /^\/v2-chat-option(\/|$)/.test(location.pathname);
+  var onB = /^\/v2(-chat-option)?(\/|$)/.test(location.pathname); // /v2-chat-option/ is now a redirect to /v2/
 
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -33,7 +33,7 @@
 
   if (!onB && v === 'B' && running && !bot) {
     var q = location.search.replace(/([?&])v=(a|b)(&|$)/i, '$1').replace(/[?&]$/, '');
-    location.replace('/v2-chat-option/' + q + location.hash);
+    location.replace('/v2/' + q + location.hash);
     return;
   }
 

@@ -107,6 +107,7 @@
         country: sel.options[sel.selectedIndex].textContent, countryCode: sel.value,
         agents: agents.filter(function (a) { return a !== 'Other'; }).concat(oth ? ['Other: ' + oth] : []).join(', '),
         submittedAt: new Date().toISOString(),
+        // BUR-162: the page moved to /v2/, but the label stays '/v2-chat-option' so the sheet's per-page counts and the A/B comparison don't break
         page: (location.hostname || 'preview') + '/v2-chat-option' + (ab.tag || (ab.variant === 'direct' ? ' · direct link' : ''))
       };
       btn.disabled = true; btn.textContent = 'Joining…';
